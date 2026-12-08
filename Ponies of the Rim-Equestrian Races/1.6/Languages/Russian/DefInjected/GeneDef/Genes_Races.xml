@@ -7,14 +7,14 @@
 	<Pony_DeerNose.description>Носители этого гена обладают оленьим нос.</Pony_DeerNose.description>
 	<Pony_DeerAntlers.label>рога</Pony_DeerAntlers.label>
 	<Pony_DeerAntlers.description>Носители этого гена обладают парой разветвлённых оленьих рогов.</Pony_DeerAntlers.description>
-	<Pony_Bodymark.label>боковая метка</Pony_Bodymark.label>
-	<Pony_Bodymark.description>Носители этого гена обладают символом или картинкой на своём боку, обозначающей их профессию, талант или интересы. В отличие от кьютимарок, эти метки имеют более абстрактные узоры и напоминают религиозные татуировки.</Pony_Bodymark.description>
+	<Pony_Glyphmark.label>глифмарка</Pony_Glyphmark.label>
+	<Pony_Glyphmark.description>Носители этого гена обладают символом или картинкой на своём боку, обозначающей их профессию, талант или интересы. В отличие от кьютимарок, эти метки имеют более абстрактные узоры и напоминают религиозные татуировки.</Pony_Glyphmark.description>
 	<Pony_Carapace.label>панцирь</Pony_Carapace.label>
 	<Pony_Carapace.description>У носителей этого гена на спине растут драконьи чешуйки.</Pony_Carapace.description>
 	<Pony_Chitin.label>хитин</Pony_Chitin.label>
 	<Pony_Chitin.description>У носителей этого гена вместо кожи имеется экзоскелет, состоящий из хитина.</Pony_Chitin.description>
 	<Pony_SoulGem.label>камень души</Pony_SoulGem.label>
-	<Pony_SoulGem.description>У носителей этого гена на груди встроена жемчужина в форме слёзы. Этот орган используется чейнджлингами для хранения запомненных образов других существ, необходимых для изменения облика.</Pony_SoulGem.description>
+	<Pony_SoulGem.description>У носителей этого гена на груди встроена жемчужина в форме слезы. Этот орган используется чейнджлингами для хранения запомненных образов других существ, необходимых для изменения облика.</Pony_SoulGem.description>
 	<Pony_ChitinTail.label>хитиновый хвост</Pony_ChitinTail.label>
 	<Pony_ChitinTail.description>Носители этого гена обладают перепончатым хвостом чейнджлингов.</Pony_ChitinTail.description>
 	<Pony_SkittlebugTail.label>жучиный хвост</Pony_SkittlebugTail.label>

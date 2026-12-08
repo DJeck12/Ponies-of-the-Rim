@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 
-	<Pony_ArtificialTail.label>искусственный хвост</Pony_ArtificialTail.label>
-	<Pony_ArtificialTail.description>Установленный искусственый хвост.</Pony_ArtificialTail.description>
-	<Pony_ArtificialTail.labelNoun>искусственный хвост</Pony_ArtificialTail.labelNoun>
+	<Pony_ArtificialTail.label>искуственный хвост</Pony_ArtificialTail.label>
+	<Pony_ArtificialTail.description>Установленный искуственый хвост.</Pony_ArtificialTail.description>
+	<Pony_ArtificialTail.labelNoun>искуственный хвост</Pony_ArtificialTail.labelNoun>
 
 	<Pony_PegHoof.label>деревянное копыто</Pony_PegHoof.label>
 	<Pony_PegHoof.description>Установленное деревянное копыто.</Pony_PegHoof.description>
@@ -13,7 +13,7 @@
 	<Pony_SimpleProstheticHoof.labelNoun>простой протез копыта</Pony_SimpleProstheticHoof.labelNoun>
 
 	<Pony_NaturalWing.label>крыло</Pony_NaturalWing.label>
-	<Pony_NaturalWing.description>Натуральное крыло пегаса.</Pony_NaturalWing.description>
+	<Pony_NaturalWing.description>Натуральное крыло. Позволяет летать.</Pony_NaturalWing.description>
 	<Pony_NaturalWing.labelNoun>крыло</Pony_NaturalWing.labelNoun>
 	<Pony_SimpleProstheticWing.label>простой протез крыла</Pony_SimpleProstheticWing.label>
 	<Pony_SimpleProstheticWing.description>Установленный простой протез крыла.</Pony_SimpleProstheticWing.description>
@@ -26,7 +26,7 @@
 	<Pony_ArchotechWing.labelNoun>архокрыло</Pony_ArchotechWing.labelNoun>
 
 	<Pony_NaturalHorn.label>рог</Pony_NaturalHorn.label>
-	<Pony_NaturalHorn.description>Натуральный рог единорога.</Pony_NaturalHorn.description>
+	<Pony_NaturalHorn.description>Натуральный рог. Позволяет колдовать.</Pony_NaturalHorn.description>
 	<Pony_NaturalHorn.labelNoun>рог</Pony_NaturalHorn.labelNoun>
 	<Pony_BionicHorn.label>бионический рог</Pony_BionicHorn.label>
 	<Pony_BionicHorn.description>Вживлённый бионический рог.</Pony_BionicHorn.description>

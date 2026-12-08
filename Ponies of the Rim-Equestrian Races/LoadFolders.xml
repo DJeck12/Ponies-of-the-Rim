@@ -8,4 +8,13 @@
 		<li IfModActive="Ludeon.RimWorld.Ideology">1.6/Mods/Ideology</li>
 		<li IfModActive="Ludeon.RimWorld.Biotech">1.6/Mods/Biotech</li>
 	</v1.6>
+	
+	<v1.7>
+		<!-- Core Files -->
+		<li>/</li>
+		<li>1.6</li>
+		<!-- DLC -->
+		<li IfModActive="Ludeon.RimWorld.Ideology">1.6/Mods/Ideology</li>
+		<li IfModActive="Ludeon.RimWorld.Biotech">1.6/Mods/Biotech</li>
+	</v1.7>
 </loadFolders>
