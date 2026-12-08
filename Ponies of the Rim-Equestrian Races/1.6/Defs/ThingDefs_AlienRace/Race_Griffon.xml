@@ -23,7 +23,7 @@ Griffons can be found all over the world, but they typically favor more temperat
 			<PsychicSensitivity>1.1</PsychicSensitivity>
 			<ComfyTemperatureMin>16</ComfyTemperatureMin>
 			<ComfyTemperatureMax>26</ComfyTemperatureMax>
-			<CarryingCapacity>80</CarryingCapacity>
+			<CarryingCapacity>75</CarryingCapacity>
 			<Mass>55</Mass>
 			<PainShockThreshold>0.75</PainShockThreshold>
 			<RoyalFavorValue>3</RoyalFavorValue>

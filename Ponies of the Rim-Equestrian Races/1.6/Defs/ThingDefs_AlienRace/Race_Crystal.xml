@@ -18,7 +18,7 @@ Though not bipedal, members of this race have adapted most clothing and prosthes
 			<PsychicSensitivity>1.1</PsychicSensitivity>
 			<ComfyTemperatureMin>16</ComfyTemperatureMin>
 			<ComfyTemperatureMax>26</ComfyTemperatureMax>
-			<CarryingCapacity>80</CarryingCapacity>
+			<CarryingCapacity>75</CarryingCapacity>
 			<Mass>55</Mass>
 			<PainShockThreshold>0.75</PainShockThreshold>
 			<AimingDelayFactor>1.1</AimingDelayFactor> <!-- Will be replaced with a gene with Biotech -->

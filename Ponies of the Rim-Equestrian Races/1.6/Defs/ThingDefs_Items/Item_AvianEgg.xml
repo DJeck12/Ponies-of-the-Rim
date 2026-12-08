@@ -52,7 +52,7 @@
 		</statBases>
 		<comps>
 			<li Class="PoniesOfTheRim.CompProperties_EggHatcher">
-				<daysToHatch>0.1</daysToHatch>
+				<daysToHatch>18</daysToHatch>
 			</li>
 			<li Class="CompProperties_TemperatureRuinable">
 				<minSafeTemperature>0</minSafeTemperature>

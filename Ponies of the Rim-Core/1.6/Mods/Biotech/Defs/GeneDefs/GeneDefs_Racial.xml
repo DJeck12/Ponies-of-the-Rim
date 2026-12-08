@@ -46,7 +46,7 @@
 		<biostatMet>-1</biostatMet>
 		<statOffsets>
 			<ImmunityGainSpeed>0.1</ImmunityGainSpeed>
-			<CarryingCapacity>10</CarryingCapacity>
+			<CarryingCapacity>15</CarryingCapacity>
 			<PainShockThreshold>0.05</PainShockThreshold>
 		</statOffsets>
 		<symbolPack>
