@@ -62,7 +62,7 @@
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
 		<aiCanUse>true</aiCanUse>
 		<verbProperties>
-			<verbClass>PoniesOfTheRim.Verb_ShortFlight</verbClass>
+			<verbClass>Verb_CastAbilityJump</verbClass>
 			<label>flight</label>
 			<violent>false</violent>
 			<forceNormalTimeSpeed>false</forceNormalTimeSpeed>

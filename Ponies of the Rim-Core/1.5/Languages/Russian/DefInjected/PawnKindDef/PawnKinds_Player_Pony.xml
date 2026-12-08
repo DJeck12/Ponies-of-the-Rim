@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+<!-- Колонист -->
+
+	<Pony_EarthponyColonist.label>земнопони</Pony_EarthponyColonist.label>
+	<Pony_EarthponyColonist.labelPlural>земнопони</Pony_EarthponyColonist.labelPlural>
+	<Pony_EarthponyColonist.labelMale>жеребец</Pony_EarthponyColonist.labelMale>
+	<Pony_EarthponyColonist.labelFemale>кобылка</Pony_EarthponyColonist.labelFemale>
+	<Pony_EarthponyColonist.labelMalePlural>жеребцы</Pony_EarthponyColonist.labelMalePlural>
+	<Pony_EarthponyColonist.labelFemalePlural>кобылки</Pony_EarthponyColonist.labelFemalePlural>
+
+	<Pony_PegasusColonist.label>пегас</Pony_PegasusColonist.label>
+	<Pony_PegasusColonist.labelPlural>пегасы</Pony_PegasusColonist.labelPlural>
+	<Pony_PegasusColonist.labelMale>жеребец</Pony_PegasusColonist.labelMale>
+	<Pony_PegasusColonist.labelFemale>кобылка</Pony_PegasusColonist.labelFemale>
+	<Pony_PegasusColonist.labelMalePlural>жеребецы</Pony_PegasusColonist.labelMalePlural>
+	<Pony_PegasusColonist.labelFemalePlural>кобылки</Pony_PegasusColonist.labelFemalePlural>
+
+	<Pony_UnicornColonist.label>единорог</Pony_UnicornColonist.label>
+	<Pony_UnicornColonist.labelPlural>единороги</Pony_UnicornColonist.labelPlural>
+	<Pony_UnicornColonist.labelMale>жеребец</Pony_UnicornColonist.labelMale>
+	<Pony_UnicornColonist.labelFemale>кобылка</Pony_UnicornColonist.labelFemale>
+	<Pony_UnicornColonist.labelMalePlural>жеребецы</Pony_UnicornColonist.labelMalePlural>
+	<Pony_UnicornColonist.labelFemalePlural>кобылки</Pony_UnicornColonist.labelFemalePlural>
+
+<!-- Племенной житель -->
+
+	<Pony_EarthponyTribe.label>земнопони</Pony_EarthponyTribe.label>
+	<Pony_EarthponyTribe.labelPlural>земнопони</Pony_EarthponyTribe.labelPlural>
+	<Pony_EarthponyTribe.labelMale>жеребец</Pony_EarthponyTribe.labelMale>
+	<Pony_EarthponyTribe.labelFemale>кобылка</Pony_EarthponyTribe.labelFemale>
+	<Pony_EarthponyTribe.labelMalePlural>жеребецы</Pony_EarthponyTribe.labelMalePlural>
+	<Pony_EarthponyTribe.labelFemalePlural>кобылки</Pony_EarthponyTribe.labelFemalePlural>
+
+	<Pony_PegasusTribe.label>пегас</Pony_PegasusTribe.label>
+	<Pony_PegasusTribe.labelPlural>пегас</Pony_PegasusTribe.labelPlural>
+	<Pony_PegasusTribe.labelMale>жеребец</Pony_PegasusTribe.labelMale>
+	<Pony_PegasusTribe.labelFemale>кобылка</Pony_PegasusTribe.labelFemale>
+	<Pony_PegasusTribe.labelMalePlural>жеребецы</Pony_PegasusTribe.labelMalePlural>
+	<Pony_PegasusTribe.labelFemalePlural>кобылки</Pony_PegasusTribe.labelFemalePlural>
+
+	<Pony_UnicornTribe.label>единорог</Pony_UnicornTribe.label>
+	<Pony_UnicornTribe.labelPlural>единорог</Pony_UnicornTribe.labelPlural>
+	<Pony_UnicornTribe.labelMale>жеребец</Pony_UnicornTribe.labelMale>
+	<Pony_UnicornTribe.labelFemale>кобылка</Pony_UnicornTribe.labelFemale>
+	<Pony_UnicornTribe.labelMalePlural>жеребецы</Pony_UnicornTribe.labelMalePlural>
+	<Pony_UnicornTribe.labelFemalePlural>кобылки</Pony_UnicornTribe.labelFemalePlural>
+	
+</LanguageData>
