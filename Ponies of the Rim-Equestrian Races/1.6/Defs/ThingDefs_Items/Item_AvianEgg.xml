@@ -30,7 +30,7 @@
 		<pathCost>14</pathCost>
 		<allowedArchonexusCount>-1</allowedArchonexusCount>
 		<thingCategories>
-			<li>Foods</li>
+			<li>EggsFertilized</li>
 		</thingCategories>
 		<ingestible>
 			<foodType>AnimalProduct</foodType>

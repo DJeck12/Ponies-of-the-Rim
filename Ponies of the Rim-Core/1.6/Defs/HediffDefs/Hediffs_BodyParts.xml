@@ -147,8 +147,8 @@
 	<HediffDef>
 		<defName>Pony_NaturalWing</defName>
 		<label>wing</label>
-		<labelNoun>a pegasus wing</labelNoun>
-		<description>A natural pegasus wing.</description>
+		<labelNoun>a natural wing</labelNoun>
+		<description>A natural wing. Gives the ability to flight.</description>
 		<isBad>false</isBad>
 		<countsAsAddedPartOrImplant>false</countsAsAddedPartOrImplant>
 		<hediffClass>HediffWithComps</hediffClass>

@@ -6,7 +6,6 @@
 		<label>horse hooves</label>
 		<description>Carriers of this gene have hands that resemble horse hooves. This reduces their ability to manipulate objects but makes them slightly faster.</description>
 		<iconPath>UI/Genes/HorseHooves</iconPath>
-		<iconColor>(0.75, 0.75, 0.75)</iconColor>
 		<displayOrderInCategory>31</displayOrderInCategory>
 		<biostatCpx>1</biostatCpx>
 		<biostatMet>1</biostatMet>

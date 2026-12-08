@@ -152,7 +152,10 @@ Changelings inhabit vast subterranean networks, living and working alongside oth
 				<li>
 					<key>BeardDef</key>
 					<value>
-						<hasStyle>false</hasStyle>
+						<hasStyle>true</hasStyle>
+						<styleTags>
+							<li>NoBeard</li>
+						</styleTags>
 					</value>
 				</li>
 				<li>

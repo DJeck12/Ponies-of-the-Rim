@@ -8,6 +8,7 @@
 		<statBases>
 			<MaxNutrition>1</MaxNutrition>
 			<LeatherAmount>75</LeatherAmount>
+			<Wildness>0.75</Wildness>
 		</statBases>
 	<!-- Alien Settings -->
 
@@ -20,6 +21,10 @@
 						<chance>8</chance>
 						<commonalityMale>50</commonalityMale>
 						<commonalityFemale>100</commonalityFemale>
+					</li>
+					<li>
+						<defName>Kind</defName>
+						<chance>2</chance>
 					</li>
 				</forcedRaceTraitEntries>
 				<maxDamageForSocialfight>6</maxDamageForSocialfight>

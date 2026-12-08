@@ -162,7 +162,10 @@ Unlike their wild relatives, changedling have learned to experience a wider rang
 				<li>
 					<key>BeardDef</key>
 					<value>
-						<hasStyle>false</hasStyle>
+						<hasStyle>true</hasStyle>
+						<styleTags>
+							<li>NoBeard</li>
+						</styleTags>
 					</value>
 				</li>
 				<li>

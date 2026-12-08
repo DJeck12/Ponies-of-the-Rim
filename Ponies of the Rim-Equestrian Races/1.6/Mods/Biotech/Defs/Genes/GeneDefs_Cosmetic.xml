@@ -43,10 +43,12 @@
 		<description>Carriers of this gene grow a pair of branched antlers on their head.</description>
 		<iconPath>UI/Genes/Antlers</iconPath>
 		<displayOrderInCategory>43</displayOrderInCategory>
-		<iconColor>(0.75, 0.75, 0.75)</iconColor>
 		<biostatCpx>0</biostatCpx>
 		<randomChosen>false</randomChosen>
 		<canGenerateInGeneSet>false</canGenerateInGeneSet>
+		<exclusionTags>
+			<li>Headbone</li>
+		</exclusionTags>
 	</GeneDef>
 
 <!-- Body -->
