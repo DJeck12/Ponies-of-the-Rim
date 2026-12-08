@@ -91,16 +91,16 @@
 				<extendedGraphics>
 				<!-- Mutant -->
 					<Mutant For="Ghoul" MayRequire="Ludeon.RimWorld.Anomaly">
-						<path>Races/Heads/Ghoul/Ghoul_Male</path>
+						<path>Races/Heads/Ghoul/Head_Ghoul_Male</path>
 						<extendedGraphics>
-							<Gender For="Female">Races/Heads/Ghoul/Ghoul_Female</Gender>
+							<Gender For="Female">Races/Heads/Ghoul/Head_Ghoul_Female</Gender>
 						</extendedGraphics>
 					</Mutant>
 				<!-- Gene -->
 					<Gene For="Furskin" MayRequire="Ludeon.RimWorld.Biotech">
-						<path>Races/Heads/Furskin/Furskin_Male</path>
+						<path>Races/Heads/Furskin/Head_Furskin_Male</path>
 						<extendedGraphics>
-							<Gender For="Female">Races/Heads/Furskin/Furskin_Female</Gender>
+							<Gender For="Female">Races/Heads/Furskin/Head_Furskin_Female</Gender>
 						</extendedGraphics>
 					</Gene>
 				<!-- Races -->
@@ -200,7 +200,10 @@
 					</Or>
 				</conditions>
 				<extendedGraphics>
+				<!-- Mutant -->
 					<Mutant For="Ghoul" MayRequire="Ludeon.RimWorld.Anomaly">Races/Bodies/Ghoul/Body_Ghoul</Mutant>
+				<!-- Gene -->
+					<Gene For="Furskin" MayRequire="Ludeon.RimWorld.Biotech">Races/Bodies/Furskin/Body_Furskin</Gene>
 				<!-- Races -->
 					<Race For="Pony_Changeling" MayRequire="Pony.PoniesOfTheRim.Races">Races/Bodies/Changeling/Body_Changeling</Race>
 					<Race For="Pony_Changedling" MayRequire="Pony.PoniesOfTheRim.Races">Races/Bodies/Markless/Body_Normal</Race>
