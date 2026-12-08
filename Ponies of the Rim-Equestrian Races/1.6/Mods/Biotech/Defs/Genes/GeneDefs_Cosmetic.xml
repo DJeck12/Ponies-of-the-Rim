@@ -52,10 +52,10 @@
 <!-- Body -->
 
 	<GeneDef ParentName="GenePonyBase">
-		<defName>Pony_Bodymark</defName>
-		<label>bodymark</label>
-		<description>Carriers of this gene have a natural small picture-like symbol on their waist depicting their personality, talents or interests. Unlike cutiemarks, bodymarks have more abstract patterns and are similar to religious tattoos.</description>
-		<iconPath>UI/Genes/Bodymark</iconPath>
+		<defName>Pony_Glyphmark</defName>
+		<label>Glyphmark</label>
+		<description>Carriers of this gene have a natural small picture-like symbol on their waist depicting their personality, talents or interests. Unlike cutiemarks, these glyphs have more abstract patterns and are similar to religious tattoos.</description>
+		<iconPath>UI/Genes/Glyphmark</iconPath>
 		<displayOrderInCategory>60</displayOrderInCategory>
 		<biostatCpx>0</biostatCpx>
 		<randomChosen>false</randomChosen>

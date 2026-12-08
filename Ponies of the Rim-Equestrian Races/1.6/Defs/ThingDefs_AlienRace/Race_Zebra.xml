@@ -40,7 +40,7 @@ Though not bipedal, members of this race have adapted most clothing and prosthes
 					<li MayRequire="Ludeon.RimWorld.Biotech">Pony_EquineNose</li>
 					<li MayRequire="Ludeon.RimWorld.Biotech">Pony_PonyEars</li>
 					<li MayRequire="Ludeon.RimWorld.Biotech">Pony_ZebraTail</li>
-					<li MayRequire="Ludeon.RimWorld.Biotech">Pony_Bodymark</li>
+					<li MayRequire="Ludeon.RimWorld.Biotech">Pony_Glyphmark</li>
 					<li MayRequire="Ludeon.RimWorld.Biotech">Beauty_Pretty</li>
 					<li MayRequire="Ludeon.RimWorld.Biotech">Pony_HorseHooves</li>
 					<li MayRequire="Ludeon.RimWorld.Biotech">Pony_Herbivore</li>
