@@ -1,0 +1,797 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<worldPreset>
+	<name>Equus</name>
+	<planetType />
+	<sortPriority>0</sortPriority>
+	<biomes>
+		<li>Ocean</li>
+		<li>TropicalRainforest</li>
+		<li>TemperateForest</li>
+		<li>IceSheet</li>
+		<li>Desert</li>
+		<li>Tundra</li>
+		<li>AridShrubland</li>
+		<li>ExtremeDesert</li>
+		<li>BorealForest</li>
+		<li>TemperateSwamp</li>
+		<li>TropicalSwamp</li>
+		<li>ColdBog</li>
+		<li>Lake</li>
+		<li>SeaIce</li>
+	</biomes>
+	<landmarks />
+	<features>
+		<li>PlantLife_Increased</li>
+		<li>PlantGrove</li>
+		<li>SunnyMutator</li>
+		<li>WindyMutator</li>
+		<li>MixedBiome</li>
+		<li>AnimalLife_Increased</li>
+		<li>WetClimate</li>
+		<li>WildPlants</li>
+		<li>AnimalHabitat</li>
+		<li>LakeWithIsland</li>
+		<li>DryGround</li>
+		<li>Muddy</li>
+		<li>Marshy</li>
+		<li>AnimalLife_Decreased</li>
+		<li>SteamGeysers_Increased</li>
+		<li>Junkyard</li>
+		<li>ToxicLake</li>
+		<li>Pollution_Increased</li>
+		<li>Caves</li>
+		<li>Wetland</li>
+		<li>FoggyMutator</li>
+		<li>Sandy</li>
+		<li>AncientWarehouse</li>
+		<li>PlantLife_Decreased</li>
+		<li>AncientHeatVent</li>
+		<li>Fertile</li>
+		<li>AncientChemfuelRefinery</li>
+		<li>AncientSmokeVent</li>
+		<li>IceDunes</li>
+		<li>Stockpile</li>
+		<li>AncientToxVent</li>
+		<li>Plateau</li>
+		<li>CaveLakes</li>
+		<li>LavaCaves</li>
+		<li>DryLake</li>
+		<li>ObsidianDeposits</li>
+		<li>AncientInfestedSettlement</li>
+		<li>WildTropicalPlants</li>
+		<li>AncientGarrison</li>
+		<li>LakeWithIslands</li>
+		<li>Pond</li>
+		<li>AbandonedColonyTribal</li>
+		<li>AncientRuins</li>
+		<li>AncientUplink</li>
+		<li>AbandonedColonyOutlander</li>
+		<li>AncientLaunchSite</li>
+		<li>Lake</li>
+		<li>Oasis</li>
+		<li>LavaLake</li>
+		<li>ArcheanTrees</li>
+		<li>Fish_Increased</li>
+		<li>LavaFlow</li>
+		<li>Crevasse</li>
+		<li>Dunes</li>
+		<li>AncientRuins_Frozen</li>
+		<li>TerraformingScar</li>
+		<li>MineralRich</li>
+		<li>LavaCrater</li>
+	</features>
+	<description>Equestria</description>
+	<saveFactions>True</saveFactions>
+	<saveIdeologies>True</saveIdeologies>
+	<saveTerrain>True</saveTerrain>
+	<saveBases>True</saveBases>
+	<saveMapMarkers>True</saveMapMarkers>
+	<saveMapText>True</saveMapText>
+	<saveGenerationParameters>True</saveGenerationParameters>
+	<saveFactionCustomizations>True</saveFactionCustomizations>
+	<scenParts IsNull="True" />
+	<scenPartDefs IsNull="True" />
+	<myLittlePlanetSubcount>9</myLittlePlanetSubcount>
+	<customizationDefaults>
+		<keys />
+		<values />
+	</customizationDefaults>
+	<factionSettlementCustomizationDefaults IsNull="True" />
+	<factionNameOverrides>
+		<keys />
+		<values />
+	</factionNameOverrides>
+	<factionDescriptionOverrides>
+		<keys />
+		<values />
+	</factionDescriptionOverrides>
+	<factionIconOverrides>
+		<keys />
+		<values />
+	</factionIconOverrides>
+	<factionIdeoIconOverrides>
+		<keys />
+		<values />
+	</factionIdeoIconOverrides>
+	<factionColorOverrides>
+		<keys />
+		<values />
+	</factionColorOverrides>
+	<factionPopulationOverrides>
+		<keys />
+		<values />
+	</factionPopulationOverrides>
+	<presetStories />
+	<savedFactionDefs>
+		<li>OutlanderCivil</li>
+		<li>OutlanderRough</li>
+		<li>TribeCivil</li>
+		<li>TribeRough</li>
+		<li>TribeSavage</li>
+		<li>Pirate</li>
+		<li>Empire</li>
+		<li>Mechanoid</li>
+		<li>Insect</li>
+		<li>Entities</li>
+		<li>Ancients</li>
+		<li>AncientsHostile</li>
+		<li>HoraxCult</li>
+	</savedFactionDefs>
+	<savedIdeoFactionMapping>
+		<keys />
+		<values />
+	</savedIdeoFactionMapping>
+	<savedSettlementsData />
+	<savedMapMarkersData />
+	<savedMapTextFeaturesData>
+		<li>
+			<tileID>26399,0</tileID>
+			<labelText>Wandering Woods</labelText>
+			<maxDrawSizeInTiles>28</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>169450,0</tileID>
+			<labelText>Redwood Range</labelText>
+			<maxDrawSizeInTiles>22</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>31846,0</tileID>
+			<labelText>Zebrabwe</labelText>
+			<maxDrawSizeInTiles>44</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>45700,0</tileID>
+			<labelText>Saddle Arabia</labelText>
+			<maxDrawSizeInTiles>37</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>5036,0</tileID>
+			<labelText>Greymane Bush</labelText>
+			<maxDrawSizeInTiles>18</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>75512,0</tileID>
+			<labelText>Jackalope Slopes</labelText>
+			<maxDrawSizeInTiles>22</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>64419,0</tileID>
+			<labelText>South Luna Ocean</labelText>
+			<maxDrawSizeInTiles>40</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>36926,0</tileID>
+			<labelText>North Luna Ocean</labelText>
+			<maxDrawSizeInTiles>40</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>146019,0</tileID>
+			<labelText>Taiga Range</labelText>
+			<maxDrawSizeInTiles>32</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>194731,0</tileID>
+			<labelText>Badlands</labelText>
+			<maxDrawSizeInTiles>34</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>25806,0</tileID>
+			<labelText>Bone Dry Desert</labelText>
+			<maxDrawSizeInTiles>40</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>111522,0</tileID>
+			<labelText>Nightmare Cliffs</labelText>
+			<maxDrawSizeInTiles>15</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>103253,0</tileID>
+			<labelText>Mount Aris</labelText>
+			<maxDrawSizeInTiles>20</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>132444,0</tileID>
+			<labelText>Basalt Beach</labelText>
+			<maxDrawSizeInTiles>21</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>164456,0</tileID>
+			<labelText>Wicked Woods</labelText>
+			<maxDrawSizeInTiles>16</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>164802,0</tileID>
+			<labelText>Pine Needle Barrens</labelText>
+			<maxDrawSizeInTiles>15</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>139714,0</tileID>
+			<labelText>South Central Peek</labelText>
+			<maxDrawSizeInTiles>15</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>194553,0</tileID>
+			<labelText>Black Hoof Bay</labelText>
+			<maxDrawSizeInTiles>12</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>152007,0</tileID>
+			<labelText>Black Skull Island</labelText>
+			<maxDrawSizeInTiles>11</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>103906,0</tileID>
+			<labelText>Forbidden Jungle</labelText>
+			<maxDrawSizeInTiles>26</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>93821,0</tileID>
+			<labelText>Arimaspi Territory</labelText>
+			<maxDrawSizeInTiles>20</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>123034,0</tileID>
+			<labelText>San Polomino Desert</labelText>
+			<maxDrawSizeInTiles>17</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>83247,0</tileID>
+			<labelText>Evenchain Isles</labelText>
+			<maxDrawSizeInTiles>26</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>153091,0</tileID>
+			<labelText>Macintosh Hills</labelText>
+			<maxDrawSizeInTiles>13</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>27773,0</tileID>
+			<labelText>Hayseed Swamps</labelText>
+			<maxDrawSizeInTiles>17</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>75037,0</tileID>
+			<labelText>Everfree Forest</labelText>
+			<maxDrawSizeInTiles>17</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>60715,0</tileID>
+			<labelText>Rambling Rock Ridge</labelText>
+			<maxDrawSizeInTiles>13</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>104985,0</tileID>
+			<labelText>Horseshoe Bay</labelText>
+			<maxDrawSizeInTiles>14</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>11456,0</tileID>
+			<labelText>Celestial Sea</labelText>
+			<maxDrawSizeInTiles>31</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>29746,0</tileID>
+			<labelText>Tartarus</labelText>
+			<maxDrawSizeInTiles>15</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>75042,0</tileID>
+			<labelText>Saddle Lake</labelText>
+			<maxDrawSizeInTiles>5</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>60651,0</tileID>
+			<labelText>Froggy Bottom Bog</labelText>
+			<maxDrawSizeInTiles>2</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>60583,0</tileID>
+			<labelText>White Tail Woods</labelText>
+			<maxDrawSizeInTiles>19</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>165773,0</tileID>
+			<labelText>Canterlot River</labelText>
+			<maxDrawSizeInTiles>4</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>181820,0</tileID>
+			<labelText>Tenneighsee River</labelText>
+			<maxDrawSizeInTiles>3</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>195041,0</tileID>
+			<labelText>Delemare River</labelText>
+			<maxDrawSizeInTiles>2</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>11825,0</tileID>
+			<labelText>Changeling Lands</labelText>
+			<maxDrawSizeInTiles>47</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>67476,0</tileID>
+			<labelText>Amarezonia</labelText>
+			<maxDrawSizeInTiles>40</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>51487,0</tileID>
+			<labelText>Farasi</labelText>
+			<maxDrawSizeInTiles>40</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>29579,0</tileID>
+			<labelText>Riverlands</labelText>
+			<maxDrawSizeInTiles>31</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>271,0</tileID>
+			<labelText>Revelry Isle</labelText>
+			<maxDrawSizeInTiles>5</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>135432,0</tileID>
+			<labelText>Kouma</labelText>
+			<maxDrawSizeInTiles>21</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>134919,0</tileID>
+			<labelText>Kirin Grove</labelText>
+			<maxDrawSizeInTiles>22</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>26359,0</tileID>
+			<labelText>Fillyppines</labelText>
+			<maxDrawSizeInTiles>24</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>20417,0</tileID>
+			<labelText>Shire Lanka</labelText>
+			<maxDrawSizeInTiles>24</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>105530,0</tileID>
+			<labelText>Serpent's Creek</labelText>
+			<maxDrawSizeInTiles>4</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>154225,0</tileID>
+			<labelText>Serpent's Lake</labelText>
+			<maxDrawSizeInTiles>13</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>134761,0</tileID>
+			<labelText>Peryton Peak</labelText>
+			<maxDrawSizeInTiles>23</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>166943,0</tileID>
+			<labelText>Trotting Terrains</labelText>
+			<maxDrawSizeInTiles>25</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>95299,0</tileID>
+			<labelText>Pygolian Jungle</labelText>
+			<maxDrawSizeInTiles>21</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>32909,0</tileID>
+			<labelText>Clearcall Forest</labelText>
+			<maxDrawSizeInTiles>27</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>60345,0</tileID>
+			<labelText>Frozen North</labelText>
+			<maxDrawSizeInTiles>45</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>19344,0</tileID>
+			<labelText>Appaloosan Mountains</labelText>
+			<maxDrawSizeInTiles>17</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>94002,0</tileID>
+			<labelText>Forest of Leota</labelText>
+			<maxDrawSizeInTiles>15</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>182130,0</tileID>
+			<labelText>Ghastly Gorge</labelText>
+			<maxDrawSizeInTiles>5</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>77714,0</tileID>
+			<labelText>Rock Hall</labelText>
+			<maxDrawSizeInTiles>21</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>102961,0</tileID>
+			<labelText>Haven Bay</labelText>
+			<maxDrawSizeInTiles>15</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>114128,0</tileID>
+			<labelText>Stampede Stream</labelText>
+			<maxDrawSizeInTiles>16</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>116484,0</tileID>
+			<labelText>Canter Creek</labelText>
+			<maxDrawSizeInTiles>4</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>21690,0</tileID>
+			<labelText>Aster Rill</labelText>
+			<maxDrawSizeInTiles>1</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>27435,0</tileID>
+			<labelText>Guto River</labelText>
+			<maxDrawSizeInTiles>4</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>166661,0</tileID>
+			<labelText>Dragon Lair</labelText>
+			<maxDrawSizeInTiles>18</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>39923,0</tileID>
+			<labelText>Mount Metazoa</labelText>
+			<maxDrawSizeInTiles>30</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>127327,0</tileID>
+			<labelText>Cold Tundra</labelText>
+			<maxDrawSizeInTiles>25</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>195895,0</tileID>
+			<labelText>Desolate Wild</labelText>
+			<maxDrawSizeInTiles>23</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>116878,0</tileID>
+			<labelText>Sugar Maple Grove</labelText>
+			<maxDrawSizeInTiles>26</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>195665,0</tileID>
+			<labelText>The Great Lake</labelText>
+			<maxDrawSizeInTiles>10</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>11584,0</tileID>
+			<labelText>The Himallamas</labelText>
+			<maxDrawSizeInTiles>17</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>116870,0</tileID>
+			<labelText>Griffonia</labelText>
+			<maxDrawSizeInTiles>40</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>182888,0</tileID>
+			<labelText>Bugbear Territory</labelText>
+			<maxDrawSizeInTiles>19</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>144899,0</tileID>
+			<labelText>Yucatán Jungle</labelText>
+			<maxDrawSizeInTiles>19</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>67416,0</tileID>
+			<labelText>Slug Troll Swamp</labelText>
+			<maxDrawSizeInTiles>13</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>89617,0</tileID>
+			<labelText>Flame Geyser Swamp</labelText>
+			<maxDrawSizeInTiles>12</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>133985,0</tileID>
+			<labelText>Zephyr Hills</labelText>
+			<maxDrawSizeInTiles>14</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>189237,0</tileID>
+			<labelText>Catagascar Barrens</labelText>
+			<maxDrawSizeInTiles>20</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>166604,0</tileID>
+			<labelText>The Dragon Spines</labelText>
+			<maxDrawSizeInTiles>12</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>46008,0</tileID>
+			<labelText>Mareitsa River</labelText>
+			<maxDrawSizeInTiles>7</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>110729,0</tileID>
+			<labelText>Khabuck River</labelText>
+			<maxDrawSizeInTiles>11</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>105986,0</tileID>
+			<labelText>Griffin Gorge</labelText>
+			<maxDrawSizeInTiles>11</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>116550,0</tileID>
+			<labelText>Tenochtitlan Basin</labelText>
+			<maxDrawSizeInTiles>26</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>122001,0</tileID>
+			<labelText>Luna Bay</labelText>
+			<maxDrawSizeInTiles>22</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>169558,0</tileID>
+			<labelText>Bridle Bay</labelText>
+			<maxDrawSizeInTiles>17</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>24192,0</tileID>
+			<labelText>Griffish Isles</labelText>
+			<maxDrawSizeInTiles>14</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>181891,0</tileID>
+			<labelText>Barn Bay</labelText>
+			<maxDrawSizeInTiles>16</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>133393,0</tileID>
+			<labelText>Thunder Jungle</labelText>
+			<maxDrawSizeInTiles>16</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>166138,0</tileID>
+			<labelText>Foal Mountain</labelText>
+			<maxDrawSizeInTiles>15</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>11301,0</tileID>
+			<labelText>Foalorado River</labelText>
+			<maxDrawSizeInTiles>2</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>139875,0</tileID>
+			<labelText>Neighagra Falls</labelText>
+			<maxDrawSizeInTiles>12</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>153195,0</tileID>
+			<labelText>Equestria</labelText>
+			<maxDrawSizeInTiles>34</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>152841,0</tileID>
+			<labelText>Smokey Mountains</labelText>
+			<maxDrawSizeInTiles>17</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>133358,0</tileID>
+			<labelText>Unicorn Range</labelText>
+			<maxDrawSizeInTiles>13</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>104002,0</tileID>
+			<labelText>Crystal Empire</labelText>
+			<maxDrawSizeInTiles>24</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>152971,0</tileID>
+			<labelText>Ruby Mountains</labelText>
+			<maxDrawSizeInTiles>13</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>41106,0</tileID>
+			<labelText>Cloudy Hills</labelText>
+			<maxDrawSizeInTiles>14</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>152632,0</tileID>
+			<labelText>Yakyakistan</labelText>
+			<maxDrawSizeInTiles>18</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>174459,0</tileID>
+			<labelText>Mount Everhoof</labelText>
+			<maxDrawSizeInTiles>26</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>113986,0</tileID>
+			<labelText>Reflection Lake</labelText>
+			<maxDrawSizeInTiles>10</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>6502,0</tileID>
+			<labelText>Stallion Lake</labelText>
+			<maxDrawSizeInTiles>10</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>139796,0</tileID>
+			<labelText>Canterlot Forest</labelText>
+			<maxDrawSizeInTiles>14</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>133807,0</tileID>
+			<labelText>Crystal Mountains</labelText>
+			<maxDrawSizeInTiles>19</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>111805,0</tileID>
+			<labelText>Yaket Range</labelText>
+			<maxDrawSizeInTiles>20</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>76614,0</tileID>
+			<labelText>Glacier Range</labelText>
+			<maxDrawSizeInTiles>28</maxDrawSizeInTiles>
+		</li>
+		<li>
+			<tileID>104190,0</tileID>
+			<labelText>Galloping Gorge</labelText>
+			<maxDrawSizeInTiles>3</maxDrawSizeInTiles>
+		</li>
+	</savedMapTextFeaturesData>
+	<worldInfo>
+		<name>Equus</name>
+		<planetCoverage>1</planetCoverage>
+		<seedString>Mare</seedString>
+		<persistentRandomValue>210090061</persistentRandomValue>
+		<overallRainfall>Normal</overallRainfall>
+		<overallTemperature>Normal</overallTemperature>
+		<initialMapSize>(250, 1, 250)</initialMapSize>
+		<factions>
+			<li>OutlanderCivil</li>
+			<li>OutlanderRough</li>
+			<li>TribeCivil</li>
+			<li>TribeRough</li>
+			<li>TribeSavage</li>
+			<li>Pirate</li>
+			<li>Empire</li>
+			<li>Mechanoid</li>
+			<li>Insect</li>
+			<li>Entities</li>
+			<li>Ancients</li>
+			<li>AncientsHostile</li>
+			<li>HoraxCult</li>
+		</factions>
+	</worldInfo>
+	<generationData>
+		<factionCountsStrings>
+			<li>OutlanderCivil</li>
+			<li>OutlanderRough</li>
+			<li>TribeCivil</li>
+			<li>TribeRough</li>
+			<li>TribeSavage</li>
+			<li>Pirate</li>
+			<li>Empire</li>
+			<li>Mechanoid</li>
+			<li>Insect</li>
+			<li>Entities</li>
+			<li>Ancients</li>
+			<li>AncientsHostile</li>
+			<li>HoraxCult</li>
+		</factionCountsStrings>
+		<biomeCommonalities>
+			<keys>
+				<li>BorealForest</li>
+				<li>Tundra</li>
+				<li>ColdBog</li>
+				<li>IceSheet</li>
+				<li>SeaIce</li>
+				<li>TemperateForest</li>
+				<li>TemperateSwamp</li>
+				<li>TropicalRainforest</li>
+				<li>TropicalSwamp</li>
+				<li>AridShrubland</li>
+				<li>Desert</li>
+				<li>ExtremeDesert</li>
+				<li>Ocean</li>
+				<li>Lake</li>
+				<li>GlacialPlain</li>
+				<li>Glowforest</li>
+				<li>Grasslands</li>
+				<li>LavaField</li>
+				<li>Scarlands</li>
+			</keys>
+			<values>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+				<li>10</li>
+			</values>
+		</biomeCommonalities>
+		<biomeScoreOffsets>
+			<keys>
+				<li>BorealForest</li>
+				<li>Tundra</li>
+				<li>ColdBog</li>
+				<li>IceSheet</li>
+				<li>SeaIce</li>
+				<li>TemperateForest</li>
+				<li>TemperateSwamp</li>
+				<li>TropicalRainforest</li>
+				<li>TropicalSwamp</li>
+				<li>AridShrubland</li>
+				<li>Desert</li>
+				<li>ExtremeDesert</li>
+				<li>Ocean</li>
+				<li>Lake</li>
+				<li>GlacialPlain</li>
+				<li>Glowforest</li>
+				<li>Grasslands</li>
+				<li>LavaField</li>
+				<li>Scarlands</li>
+			</keys>
+			<values>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+				<li>0</li>
+			</values>
+		</biomeScoreOffsets>
+		<planetCoverage>1</planetCoverage>
+		<rainfall>Normal</rainfall>
+		<temperature>Normal</temperature>
+		<riverDensity>1</riverDensity>
+		<axialTilt>Normal</axialTilt>
+	</generationData>
+</worldPreset>
