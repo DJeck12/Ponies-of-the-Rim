@@ -5,7 +5,6 @@
 		<defName>Pony_BodyAddons_Races</defName>
 
 		<universalBodyAddons>
-
 		<!-- Zebra mark -->
 			<li>
 				<name>Pony_Zebra_Cutiemark</name>
@@ -41,6 +40,11 @@
 					<east>
 						<layerOffset>-0.295</layerOffset>
 						<bodyTypes>
+							<Male>(0.05, -0.275)</Male>
+							<Female>(0.05, -0.275)</Female>
+							<Thin>(0.09, -0.275)</Thin>
+							<Hulk>(0.05, -0.275)</Hulk>
+							<Fat>(0.05, -0.275)</Fat>
 							<Pony>(0.22, -0.1)</Pony>
 							<PonyBaby MayRequire="Ludeon.RimWorld.Biotech">(0.22, -0.1)</PonyBaby>
 							<PonyChild MayRequire="Ludeon.RimWorld.Biotech">(0.22, -0.1)</PonyChild>

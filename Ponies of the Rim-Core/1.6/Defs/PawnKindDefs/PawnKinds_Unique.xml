@@ -140,7 +140,7 @@
 		<apparelDisallowTags>
 			<li>IndustrialBasic</li>
 		</apparelDisallowTags>
-		<forcedHair>Pony_DashHair</forcedHair>
+		<forcedHair>Pony_DashRainbowHair</forcedHair>
 		<forcedHairColor>RGB(236,65,65)</forcedHairColor>
 		<skinColorOverride>RGB(155,219,245)</skinColorOverride>
 		<fixedGender>Female</fixedGender>
