@@ -84,7 +84,7 @@ namespace PoniesOfTheRim.UniquePonies
                 LastName              = "Dash",
                 AdultBackstoryDefName = "Pony_RainbowDash_Adult",
                 CutiemarkVariant      = 156,
-                TailVariant           = 0,
+                TailVariant           = 21,
                 HeadVariant           = 0,
                 BodyVariant           = 0,
                 FallbackKindDefName   = "Pony_PegasusColonist",       

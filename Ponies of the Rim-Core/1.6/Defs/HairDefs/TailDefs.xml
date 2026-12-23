@@ -11,6 +11,13 @@
 	</PoniesOfTheRim.PonyTailType>
 
 	<PoniesOfTheRim.PonyTailType>
+		<defName>Dash_Rainbow</defName>
+		<tailIndex>
+			<li>21</li>
+		</tailIndex>
+	</PoniesOfTheRim.PonyTailType>
+
+	<PoniesOfTheRim.PonyTailType>
 		<defName>Sparkle</defName>
 		<tailIndex>
 			<li>1</li>

@@ -18,6 +18,24 @@
 			</li>
 		</modExtensions>
 	</HairDef>
+
+	<HairDef>
+		<defName>Pony_DashRainbowHair</defName>
+		<label>(Pony) Dash Rainbow</label>
+		<styleGender>Any</styleGender>
+		<texPath>Races/Hairstyles/Dash_Rainbow</texPath>
+		<category>Pony</category>
+		<hairTags>
+			<li>Pony</li>
+		</hairTags>
+		<modExtensions>
+			<li Class="PoniesOfTheRim.PonyHairExtension">
+				<ponyTailType>
+					<li>Dash_Rainbow</li>
+				</ponyTailType>
+			</li>
+		</modExtensions>
+	</HairDef>
 <!--
 	<HairDef>
 		<defName>Pony_DashColorHair</defName>
