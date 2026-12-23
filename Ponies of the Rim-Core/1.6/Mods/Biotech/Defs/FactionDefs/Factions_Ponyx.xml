@@ -5,6 +5,7 @@
 		<defName>Pony_PonyxUnion</defName>
 		<label>ponyx union</label>
 		<description>A union of friendly anthropomorphic ponies. Being the result of genetic experimentation, ponyxes have adapted to live in a harsh post-apocalyptic world.\n\nThey are happy to make contact, but will not tolerate humiliation and will fight with anyone who violates the principles of Friendship.</description>
+		<settlementNameMaker>Pony_NameSettlementPony</settlementNameMaker>
 		<factionIconPath>World/Factions/PonyxUnion</factionIconPath>
 		<requiredCountAtGameStart>0</requiredCountAtGameStart>
 		<maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>

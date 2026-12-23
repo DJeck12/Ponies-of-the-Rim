@@ -12,6 +12,7 @@ Bat ponies, outwardly resembling a mix of a pony and a bat, were not descendants
 
 Being in relative isolation from the other races, bat ponies did not want to be suddenly caught off guard by potential unknown enemies. This paranoid thinking has given rise to militaristic schools and new military technologies in their Kingdom, created for special attacks and sabotage. They look with great caution at other strangers.</description>
 		<factionNameMaker>Pony_NameFactionBatpony</factionNameMaker>
+		<settlementNameMaker>Pony_NameSettlementPony</settlementNameMaker>
 		<categoryTag>PonyOutlander</categoryTag>
 		<factionIconPath>World/Factions/BatponyKingdom</factionIconPath>
 		<colorSpectrum>
@@ -160,6 +161,7 @@ Being in relative isolation from the other races, bat ponies did not want to be 
 Some call the wild changelings barbaric due to their frequent raids and pillaging of other ponies to sate their hunger, but their goal is not to kill or enslave other races, putting them in a state of cold war with other factions. Countless attempts to contact the changelings led the ponies to the conclusion that the bugs are not evil, but rather victims of their circumstances, as there have been cases of changelings escaping from their home hives to reform and start a new life.
 
 This changeling hive has been on this planet for a very long time, they are hostile to all other races and they will only contact other hives.</description>
+		<settlementNameMaker>Pony_NameSettlementChangeling</settlementNameMaker>
 		<categoryTag>PonyTribal</categoryTag>
 		<factionIconPath>World/Factions/ChangelingHive</factionIconPath>
 		<settlementTexturePath>World/WorldObjects/ChangelingHive</settlementTexturePath>
@@ -356,6 +358,7 @@ This changeling hive has been on this planet for a very long time, they are host
 The first leader of the changedlings was Thorax, as the very first representative of his race. After the reformation, changedlings did not have their own culture and quickly fell under the influence of Equestria, which imposed on them ideological ideas of goodness and mutual prosperity.
 
 Centuries later, changedlings continue to reform to this day, forming opposition hives on each planet they inhabit. They very easily fall under the influence of others and are always favorable to outsiders.</description>
+		<settlementNameMaker>Pony_NameSettlementChangeling</settlementNameMaker>
 		<categoryTag>PonyTribe</categoryTag>
 		<factionIconPath>World/Factions/ChangedlingHive</factionIconPath>
 		<settlementTexturePath>World/WorldObjects/ChangelingHive</settlementTexturePath>
@@ -552,6 +555,7 @@ The villain's reign did not last long, as Equestria was able to overthrow him fr
 
 The Crystal Empire is expanding its influence wherever other ponies live and although this colony has no contact with their home planet, they remain neutral towards all other factions.</description>
 		<fixedName>crystal Empire</fixedName>
+		<settlementNameMaker>Pony_NameSettlementPony</settlementNameMaker>
 		<categoryTag>PonyOutlander</categoryTag>
 		<factionIconPath>World/Factions/CrystalEmpire</factionIconPath>
 		<colorSpectrum>
@@ -685,6 +689,7 @@ Not being in close proximity to Equestria, the deer developed separately from th
 
 At the moment, the deer are in an active war with the Kirin and will not tolerate anyone who will desecrate the trees sacred to their culture.</description>
 		<factionNameMaker>Pony_NameFactionDeer</factionNameMaker>
+		<settlementNameMaker>Pony_NameSettlementDeer</settlementNameMaker>
 		<categoryTag>PonyMedieval</categoryTag>
 		<factionIconPath>World/Factions/DeerKingdom</factionIconPath>
 		<colorSpectrum>
@@ -854,6 +859,7 @@ The Griffon Kingdom was once allied with Equestria, but the reliability of this 
 
 Hint: You can hire griffon mercenaries using the comms console for a certain price for defense or temporary work in your settlement.</description>
 		<factionNameMaker>Pony_NameFactionGriffon</factionNameMaker>
+		<settlementNameMaker>Pony_NameSettlementGriffon</settlementNameMaker>
 		<categoryTag>PonyOutlander</categoryTag>
 		<factionIconPath>World/Factions/GriffonKingdom</factionIconPath>
 		<colorSpectrum>
@@ -994,6 +1000,7 @@ Since then, hippogriffs continue to lead a dual lifestyle, where most of their p
 
 Hippogriffs still live in isolation from all other settlements, maintaining an alliance with the union of sea ponies. They are not averse to making contact with outsiders, but will refuse to share the artifact that once saved them from extinction.</description>
 		<factionNameMaker>Pony_NameFactionHippogriff</factionNameMaker>
+		<settlementNameMaker>Pony_NameSettlementHippogriff</settlementNameMaker>
 		<categoryTag>PonyOutlander</categoryTag>
 		<factionIconPath>World/Factions/HippogriffNation</factionIconPath>
 		<colorSpectrum>
@@ -1124,6 +1131,7 @@ Once, In Equestria's zenith, the wise ruler Rain Shine submerged her kin in sile
 
 Today's Kirin tribes have advanced to medieval technology, building stone fortresses and crafting runic artifacts. Eternal enemies of the Deer kingdoms, the Kirin fight for fertile lands where they raise livestock and breed mounts for raids and trade caravans. Isolation breeds suspicion, but the kirin's restrained fury is a Imminent danger.</description>
 		<factionNameMaker>Pony_NameFactionKirin</factionNameMaker>
+		<settlementNameMaker>Pony_NameSettlementKirin</settlementNameMaker>
 		<categoryTag>PonyMedieval</categoryTag>
 		<factionIconPath>World/Factions/KirinRealm</factionIconPath>
 		<colorSpectrum>
@@ -1296,6 +1304,7 @@ Throughout history, zebras have not cooperated directly with their neighbors and
 
 Their alchemical arsenal and ritual skills provide them with protection from mechanoids and high-tech raiders. Distant from pony societies, zebras view outsiders with superstitious caution, guided by instinct and intuition faith.</description>
 		<factionNameMaker>Pony_NameFactionZebra</factionNameMaker>
+		<settlementNameMaker>Pony_NameSettlementZebra</settlementNameMaker>
 		<categoryTag>PonyTribal</categoryTag>
 		<factionIconPath>World/Factions/ZebraTribe</factionIconPath>
 		<colorSpectrum>

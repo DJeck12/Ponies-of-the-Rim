@@ -3,6 +3,7 @@
 
 	<FactionDef ParentName="OutlanderFactionBase" Name="PonyOutlanderFactionBase" Abstract="True">
 		<categoryTag>PonyOutlander</categoryTag>
+		<settlementNameMaker>Pony_NameSettlementPony</settlementNameMaker>
 		<maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
 		<allowedCultures>
 			<li>Pony_Ponish</li>
