@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+	<RulePackDef>
+		<defName>Pony_NameSettlementChangeling</defName>
+		<rulePack>
+			<rulesStrings>
+				<li>r_name->[Name]</li>
+			</rulesStrings>
+			<rulesFiles>
+				<li>Name->Faction_Names/Changeling_Hive</li>
+			</rulesFiles>
+		</rulePack>
+	</RulePackDef>
+
+	<RulePackDef>
+		<defName>Pony_NameSettlementDeer</defName>
+		<rulePack>
+			<rulesStrings>
+				<li>r_name->[Name]</li>
+			</rulesStrings>
+			<rulesFiles>
+				<li>Name->Faction_Names/Deer_Kingdom</li>
+			</rulesFiles>
+		</rulePack>
+	</RulePackDef>
+
+	<RulePackDef>
+		<defName>Pony_NameSettlementGriffon</defName>
+		<rulePack>
+			<rulesStrings>
+				<li>r_name->[Name]</li>
+			</rulesStrings>
+			<rulesFiles>
+				<li>Name->Faction_Names/Griffon_Kingdom</li>
+			</rulesFiles>
+		</rulePack>
+	</RulePackDef>
+
+	<RulePackDef>
+		<defName>Pony_NameSettlementHippogriff</defName>
+		<rulePack>
+			<rulesStrings>
+				<li>r_name->[Name]</li>
+			</rulesStrings>
+			<rulesFiles>
+				<li>Name->Faction_Names/Hippogriff_Kingdom</li>
+			</rulesFiles>
+		</rulePack>
+	</RulePackDef>
+
+	<RulePackDef>
+		<defName>Pony_NameSettlementKirin</defName>
+		<rulePack>
+			<rulesStrings>
+				<li>r_name->[Name]</li>
+			</rulesStrings>
+			<rulesFiles>
+				<li>Name->Faction_Names/Kirin_Realm</li>
+			</rulesFiles>
+		</rulePack>
+	</RulePackDef>
+
+	<RulePackDef>
+		<defName>Pony_NameSettlementZebra</defName>
+		<rulePack>
+			<rulesStrings>
+				<li>r_name->[Name]</li>
+			</rulesStrings>
+			<rulesFiles>
+				<li>Name->Faction_Names/Zebra_Tribe</li>
+			</rulesFiles>
+		</rulePack>
+	</RulePackDef>
+
+</Defs>

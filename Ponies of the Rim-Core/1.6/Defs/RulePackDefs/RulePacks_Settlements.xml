@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+	<RulePackDef>
+		<defName>Pony_NameSettlementPony</defName>
+		<rulePack>
+			<rulesStrings>
+				<li>r_name->[Name]</li>
+			</rulesStrings>
+			<rulesFiles>
+				<li>Name->Faction_Names/Pony_Union</li>
+			</rulesFiles>
+		</rulePack>
+	</RulePackDef>
+
+</Defs>
