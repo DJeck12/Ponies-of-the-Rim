@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- Mod Name -->
+		<SettingsPoniesOfTheRim>Ponies of the Rim</SettingsPoniesOfTheRim>
+	<!-- Tabs -->
+		<Pony_TabGeneral>Основные настройки</Pony_TabGeneral>
+		<Pony_TabPatches>Настройки патчей</Pony_TabPatches>
+	<!-- General -->
+		<SettingsHeader>Настройки</SettingsHeader>
+		<SettingsDefulatAll>Установить по-умолчанию</SettingsDefulatAll>
+		<Pony_WarnReloadSave>Чтобы изменения вступили в силу, необходимо перезапустить сохранение</Pony_WarnReloadSave>
+	<!-- Main -->
+		<SettingsCore> Ponies of the Rim: Core</SettingsCore>
+		<SettingsClassical>Все настройки</SettingsClassical>
+		<SettingsAbilities>Расовые способности</SettingsAbilities>
+		<Pony_SettingsDiet>Уникальные диеты</Pony_SettingsDiet>
+		<Pony_SettingsFoodDebuffs>Штрафы к настроению от еды</Pony_SettingsFoodDebuffs>
+		<Pony_SettingsFlight>Настройки полёта летающих рас</Pony_SettingsFlight>
+		<Pony_SettingsFlyOverObstaclesPlayer>Летающие пешки игрока могут перелетать через стены</Pony_SettingsFlyOverObstaclesPlayer>
+		<Pony_SettingsFlyOverObstaclesAI>Летающие пешки ИИ могут перелетать через стены</Pony_SettingsFlyOverObstaclesAI>
+		<Pony_SettingsCombatManeuversAI>Летающие пешки ИИ применяют боевые маневры во время полета</Pony_SettingsCombatManeuversAI>
+	<!-- ToolTips -->
+		<SettingsToolTipClassical>Включить все рекомендуемые настройки</SettingsToolTipClassical>
+		<SettingsToolTipAbilities>Включить расовые способности</SettingsToolTipAbilities>
+		<Pony_SettingsToolTipDiet>Включить рационы для травоядных и плотоядных</Pony_SettingsToolTipDiet>
+		<Pony_SettingsToolTipFoodDebuffs>Включить штрафы к настроению, при употреблении травоядными/плотоядными непригодной еды</Pony_SettingsToolTipFoodDebuffs>
+		<Pony_SettingsToolTipFlight>Настройки поведения летающих пешек.</Pony_SettingsToolTipFlight>
+		<Pony_SettingsToolTipFlyOverObstaclesPlayer>Крылатые пешки игрока могут летать и перемещаться над стенами, дверями и другими наружными сооружениями. Если эта способность отключена, они по-прежнему летают, но обходят препятствия так же, как и пешки, передвигающиеся пешком. Крыши, туман и горы всегда препятствуют полёту. \nЭффект вступает в силу немедленно.</Pony_SettingsToolTipFlyOverObstaclesPlayer>
+		<Pony_SettingsToolTipFlyOverObstaclesAI>Управляемые ИИ крылатые пешки (налетчики, гости, торговцы, союзники) могут летать и перемещаться над стенами, дверями и другими наружными сооружениями. Если эта способность отключена, они по-прежнему летают, но обходят препятствия так же, как и пешки, передвигающиеся пешком. Крыши, туман и горы всегда препятствуют полёту. \nЭффект вступает в силу немедленно.</Pony_SettingsToolTipFlyOverObstaclesAI>
+		<Pony_SettingsToolTipCombatManeuversAI>Управляемые ИИ крылатые пешки, вооружённые дальнобойным оружием, в ходе боя совершают короткие полёты: они отрываются от противников в ближнем бою — которые в противном случае мешали бы им стрелять — и устремляются к укрытию, если попадают под обстрел на открытой местности. Каждый такой маневр расходует энергию полёта. \nЭта функция автоматически отключается при использовании мода «Combat Extended», который самостоятельно управляет позиционированием в бою. \nВступает в силу немедленно.</Pony_SettingsToolTipCombatManeuversAI>
+
+	<!-- Patches -->
+		<Pony_NoPatchesFound>Патчей не найдено</Pony_NoPatchesFound>
+		<Pony_PatchSettingsHeader>XML-патчи. Не всегда применяют изменения к существующему файлу сохранения. В большинстве случаев необходимо сгенерировать новых пешек, предметы и тайлы.</Pony_PatchSettingsHeader>
+	<!-- Reload game-->
+		<Pony_WarnReloadGame>Чтобы изменения вступили в силу, необходимо перезапустить игру</Pony_WarnReloadGame>
+		<Pony_RestartNow>Сохранить и применить изменения</Pony_RestartNow>
+		<Pony_RestartConfirm>Настройки мода были изменены. Вы действительно хотите перезапустить игру?</Pony_RestartConfirm>
+
+</LanguageData>

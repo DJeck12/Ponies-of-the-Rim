@@ -216,7 +216,7 @@
 	<GeneDef ParentName="GenePonyBase">
 		<defName>Pony_FluffyPonyEars</defName>
 		<label>fluffy pony ears</label>
-		<description>Carriers of this gene grow pony-like ears with an extra fluff.</description>
+		<description>Carriers of this gene grow pony-like ears with a tuft.</description>
 		<iconPath>UI/Genes/FluffyPonyEars</iconPath>
 		<displayOrderInCategory>45</displayOrderInCategory>
 		<biostatCpx>0</biostatCpx>

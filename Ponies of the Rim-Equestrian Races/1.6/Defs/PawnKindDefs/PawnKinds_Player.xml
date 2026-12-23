@@ -138,7 +138,7 @@
 
 	<PawnKindDef ParentName="ColonistPlayerBase">
 		<defName>Pony_HippogriffColonist</defName>
-		<label>Hippogriff</label>
+		<label>hippogriff</label>
 		<labelMale>stallion</labelMale>
 		<labelFemale>mare</labelFemale>
 		<race>Pony_Hippogriff</race>
@@ -301,7 +301,7 @@
 
 	<PawnKindDef ParentName="TribePlayerBase">
 		<defName>Pony_HippogriffTribe</defName>
-		<label>Hippogriff</label>
+		<label>hippogriff</label>
 		<labelMale>stallion</labelMale>
 		<labelFemale>mare</labelFemale>
 		<race>Pony_Hippogriff</race>

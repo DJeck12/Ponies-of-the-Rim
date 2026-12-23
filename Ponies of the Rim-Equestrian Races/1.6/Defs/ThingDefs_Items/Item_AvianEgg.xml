@@ -4,7 +4,7 @@
 	<ThingDef>
 		<defName>Pony_AvianEgg</defName>
 		<label>avian egg</label>
-		<description>temp</description>
+		<description>A fertilized avian egg. If all goes well, it should hatch into a baby. It definitely shouldn’t but can be eaten raw. Eating it is treated the same way as killing a baby.</description>
 		<thingClass>ThingWithComps</thingClass>
 		<possessionCount>1</possessionCount>
 		<graphicData>

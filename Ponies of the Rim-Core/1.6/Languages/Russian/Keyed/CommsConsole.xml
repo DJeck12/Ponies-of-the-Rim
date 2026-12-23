@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<PonyComms_NotEnoughGoodwill>требуется репутация не менее {0}.</PonyComms_NotEnoughGoodwill>
+	<PonyComms_MinGoodwillRequired>низкая репутация: должна быть выше {0}.</PonyComms_MinGoodwillRequired>
+	<PonyComms_CooldownRemaining>ждите {0} дней</PonyComms_CooldownRemaining>
+	<PonyComms_RequestDone>запрос принят</PonyComms_RequestDone>
+	<PonyComms_CannotSpeak>Общение недоступно</PonyComms_CannotSpeak>
+	<PonyComms_GoodwillCostLabel>стоимость: {0} репутации</PonyComms_GoodwillCostLabel>
+</LanguageData>

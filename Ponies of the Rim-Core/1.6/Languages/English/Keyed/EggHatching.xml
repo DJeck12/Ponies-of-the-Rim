@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<Pony_EggHatchedLabel>{0}'s egg hatched!</Pony_EggHatchedLabel>
+	<Pony_EggHatchedDesc>{0}'s egg has hatched successfully, adding a new baby to the colony! Remember to take care of them and ensure they grow up healthy.</Pony_EggHatchedDesc>
+</LanguageData>
