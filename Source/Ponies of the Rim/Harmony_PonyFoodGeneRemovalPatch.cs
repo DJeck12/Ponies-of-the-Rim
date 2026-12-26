@@ -13,7 +13,7 @@ namespace PoniesOfTheRim
 
             var settings = LoadedModManager.GetMod<PoniesOfTheRimSettings>().GetSettings<PoniesOfTheRimSettingsData>();
 
-            if (!settings.enableFoodGenes && __result.IsPony())
+            if (!settings.FoodGenesEnabled && __result.IsPony())
             {
                 Gene herbivoreGene = __result.genes.GetGene(Pony_DefOf.Pony_Herbivore);
                 if (herbivoreGene != null)

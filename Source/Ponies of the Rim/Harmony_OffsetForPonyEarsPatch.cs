@@ -26,7 +26,7 @@ namespace PoniesOfTheRim
             }
 
             bool headgear = WearsHeadgear(pawn);
-            float num = (!headgear && !pawn.IsKirin()) ? (-0.278f) : (-0.268f);
+            float num = (!headgear && !pawn.IsKirin()) ? (-0.278f) : (-0.270f);          //float num = (!headgear && !pawn.IsKirin()) ? (-0.278f) : (-0.268f);
             __result.y = (addon.inFrontOfBody ? 0.3f : (-0.3f)) + num;
         }
 

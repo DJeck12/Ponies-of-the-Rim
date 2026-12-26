@@ -211,6 +211,7 @@ namespace PoniesOfTheRim
             private static readonly Dictionary<OverlayKey, Texture2D> overlayCache =
                 new Dictionary<OverlayKey, Texture2D>(256);
 
+            // GraphicDatabase reuses source graphics; keep their baked copies as well.
             private static readonly ConditionalWeakTable<Graphic, Graphic> bakedBySource =
                 new ConditionalWeakTable<Graphic, Graphic>();
             private static readonly object bakeLock = new object();

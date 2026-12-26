@@ -31,6 +31,11 @@ namespace PoniesOfTheRim
 
         public static PawnCapacityDef Pegasus_Flight;
 
+        [MayRequire("Pony.PoniesOfTheRim.Races")]
+        public static FactionDef Pony_ChangelingHive;
+        [MayRequire("Pony.PoniesOfTheRim.Races")]
+        public static FactionDef Pony_ChangedlingHive;
+
         [MayRequireBiotech]
         public static GeneDef Pony_Cutiemark;
         [MayRequireBiotech]

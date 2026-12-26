@@ -245,9 +245,13 @@ Will you show the creatures of the Rimworld a better way? Or will you fall to th
 					<thingDef>MedicineIndustrial</thingDef>
 					<count>30</count>
 				</li>
-				<li Class="ScenPart_StartingAnimal">
+				<li Class="PoniesOfTheRim.ScenPart_StartingAnimalNamed">
 					<def>StartingAnimal</def>
 					<animalKind>Iguana</animalKind>
+					<animalName>Spike</animalName>
+					<animalGender>Male</animalGender>
+					<animalAge>2</animalAge>
+					<forceHealthy>true</forceHealthy>
 					<count>1</count>
 					<bondToRandomPlayerPawnChance>1.0</bondToRandomPlayerPawnChance>
 				</li>

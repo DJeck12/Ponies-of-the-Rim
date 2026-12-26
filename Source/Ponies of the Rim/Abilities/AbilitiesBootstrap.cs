@@ -32,6 +32,11 @@ namespace PoniesOfTheRim.Abilities
             TryPatch(AccessTools.Method(typeof(Game), nameof(Game.FinalizeInit)),
                 postfix: new HarmonyMethod(typeof(AbilityToggleEnforcer), nameof(AbilityToggleEnforcer.FinalizeInit_Postfix)));
 
+            TryPatch(AccessTools.PropertyGetter(typeof(Hediff), nameof(Hediff.ShouldRemove)),
+                postfix: new HarmonyMethod(typeof(NaturalBodyPartCleanup), nameof(NaturalBodyPartCleanup.ShouldRemove_Postfix)));
+            TryPatch(AccessTools.PropertyGetter(typeof(HediffWithComps), nameof(HediffWithComps.ShouldRemove)),
+                postfix: new HarmonyMethod(typeof(NaturalBodyPartCleanup), nameof(NaturalBodyPartCleanup.ShouldRemove_Postfix)));
+
             PonyLog.Trace($"Abilities: {_patched} patched, {_failed} failed");
         }
 

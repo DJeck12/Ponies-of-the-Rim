@@ -1,101 +1,64 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{533F8ADD-66B4-4B20-8C91-798D8CDE1C33}</ProjectGuid>
+    <TargetFramework>net10.0</TargetFramework>
     <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <ProjectGuid>{533F8ADD-66B4-4B20-8C91-798D8CDE1C33}</ProjectGuid>
     <RootNamespace>PoniesOfTheRim</RootNamespace>
     <AssemblyName>Ponies of the Rim</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <LangVersion>latest</LangVersion>
-    <FileAlignment>512</FileAlignment>
-    <Deterministic>true</Deterministic>
-    <TargetFrameworkProfile />
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>True</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
-    <CodeAnalysisRuleSet>
-    </CodeAnalysisRuleSet>
-    <LangVersion>preview</LangVersion>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+
+    <!-- Список исходников задан ниже. Атрибуты сборки уже есть в Properties\AssemblyInfo.cs. -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Оптимизация включена и в Debug. Готовую DLL копируем в мод вручную. -->
     <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
-    <DebugSymbols>true</DebugSymbols>
-    <LangVersion>preview</LangVersion>
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
   </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Если игра и Workshop лежат в одной библиотеке Steam, достаточно изменить SteamApps. -->
+    <SteamApps Condition="'$(SteamApps)' == ''">D:\Program Files\Steam\steamapps</SteamApps>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(SteamApps)\common\RimWorld</RimWorldDir>
+    <WorkshopDir Condition="'$(WorkshopDir)' == ''">$(SteamApps)\workshop\content\294100</WorkshopDir>
+  </PropertyGroup>
+
+  <!-- RimWorld 1.7 загружает эти библиотеки сам. В папку мода их копировать не нужно. -->
   <ItemGroup>
-    <Reference Include="0Harmony, Version=2.4.1.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Program Files\Steam\steamapps\workshop\content\294100\2009463077\1.6\Assemblies\0Harmony.dll</HintPath>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
     </Reference>
-    <Reference Include="AlienRace, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Program Files\Steam\steamapps\workshop\content\294100\839005762\1.6\Assemblies\AlienRace.dll</HintPath>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath>
+      <Private>false</Private>
     </Reference>
-    <Reference Include="Assembly-CSharp, Version=1.6.9438.37837, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Program Files\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldDir)\Waylith.dll</HintPath>
+      <Private>false</Private>
     </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="System.Xml" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="UnityEngine, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Program Files\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.dll</HintPath>
+    <Reference Include="0Harmony">
+      <HintPath>$(WorkshopDir)\2009463077\1.7\Assemblies\0Harmony.dll</HintPath>
+      <Private>false</Private>
     </Reference>
-    <Reference Include="UnityEngine.AssetBundleModule">
-      <HintPath>..\..\..\..\Program Files\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.AssetBundleModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Program Files\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.DSPGraphModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Program Files\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.DSPGraphModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.IMGUIModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Program Files\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TextRenderingModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Program Files\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Program Files\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.UI.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UIElementsModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Program Files\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.UIElementsModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Program Files\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+    <Reference Include="AlienRace">
+      <HintPath>$(WorkshopDir)\839005762\1.7\Assemblies\AlienRace.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="VEF">
-      <HintPath>..\..\..\..\Program Files\Steam\steamapps\workshop\content\294100\2023507013\1.6\Assemblies\VEF.dll</HintPath>
+      <HintPath>$(WorkshopDir)\2023507013\1.7\Assemblies\VEF.dll</HintPath>
+      <Private>false</Private>
     </Reference>
   </ItemGroup>
+
+  <!-- Новые файлы .cs добавляйте в этот список через проект в Visual Studio или вручную. -->
   <ItemGroup>
     <Compile Include="Abilities\AbilitiesBootstrap.cs" />
     <Compile Include="Abilities\AbilityFlightInfo.cs" />
@@ -106,6 +69,11 @@
     <Compile Include="Abilities\HediffGiver_AbilityHorn.cs" />
     <Compile Include="Abilities\HediffGiver_AbilityWings.cs" />
     <Compile Include="Abilities\HediffGiver_NatureMuse.cs" />
+    <Compile Include="Abilities\NaturalBodyPartCleanup.cs" />
+    <Compile Include="Changeling&amp;DeerFurColorPatch.cs" />
+    <Compile Include="Changeling&amp;DeerFurskinOverridePatch.cs" />
+    <Compile Include="CommsQuestSettlementUtility.cs" />
+    <Compile Include="CommsRequestReceipt.cs" />
     <Compile Include="Compatibility\CombatExtendedBootstrap.cs" />
     <Compile Include="Compatibility\CombatExtendedCompatibility.cs" />
     <Compile Include="Compatibility\CombatExtendedFlightExtension.cs" />
@@ -126,6 +94,8 @@
     <Compile Include="Flying\PegasusSnowInFlight.cs" />
     <Compile Include="Flying\PegasusTerrainThoughtInFlight.cs" />
     <Compile Include="Flying\PegasusToxicWaterInFlight.cs" />
+    <Compile Include="Harmony_CommsQueuedRequests.cs" />
+    <Compile Include="Harmony_HiveFactionName.cs" />
     <Compile Include="Harmony_StartingPawnsReset.cs" />
     <Compile Include="Ideology\FriendshipPreceptExtension.cs" />
     <Compile Include="Ideology\FriendshipPrecepts.cs" />
@@ -159,6 +129,8 @@
     <Compile Include="Gene_HiveMind.cs" />
     <Compile Include="Compatibility\CEdiag.cs" />
     <Compile Include="PatchOperation\PatchOperationToggleable.cs" />
+    <Compile Include="PatchOperation\PatchToggleBootstrap.cs" />
+    <Compile Include="PatchOperation\PatchToggleRegistry.cs" />
     <Compile Include="PatchSingleName.cs" />
     <Compile Include="Flying\PegasusFlightUtility.cs" />
     <Compile Include="Flying\PegasusFlightCache.cs" />
@@ -171,6 +143,7 @@
     <Compile Include="PonyRaceExtension.cs" />
     <Compile Include="Harmony_PonyScenarioCE.cs" />
     <Compile Include="PonyThreadGuard.cs" />
+    <Compile Include="ScenPart_StartingAnimalNamed.cs" />
     <Compile Include="Thoughts\ThoughtWorker_PonySylvanist.cs" />
     <Compile Include="UniquePonies\StylingStationRefresh.cs" />
     <Compile Include="UniquePonies\UniqueBirthFix.cs" />
@@ -237,6 +210,4 @@
     <Compile Include="UniquePonies\UniqueTailTracker.cs" />
     <Compile Include="UniquePonies\UniqueWorldSpawner.cs" />
   </ItemGroup>
-  <ItemGroup />
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

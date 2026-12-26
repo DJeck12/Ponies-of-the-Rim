@@ -47,7 +47,7 @@ namespace PoniesOfTheRim.Abilities
                 if (def == null)
                     continue;
 
-                if (kv.Value) enabled.Add(def);
+                if (settings.IsAbilityEnabled(kv.Key)) enabled.Add(def);
                 else disabled.Add(def);
             }
 
@@ -95,7 +95,7 @@ namespace PoniesOfTheRim.Abilities
                 if (def == null)
                     continue;
 
-                if (!kv.Value)
+                if (!settings.IsAbilityEnabled(kv.Key))
                 {
                     if (!IsGrantedByActiveSource(pawn, def))
                         pawn.abilities.RemoveAbility(def);
