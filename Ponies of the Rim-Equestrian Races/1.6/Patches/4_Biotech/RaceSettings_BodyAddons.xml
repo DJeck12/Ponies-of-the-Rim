@@ -273,7 +273,7 @@
 
 			<!-- Zebra mark -->
 				<li Class="PatchOperationReplace">
-					<xpath>Defs/AlienRace.RaceSettings[defName="Pony_BodyAddons_Races"]/universalBodyAddons/li[name="Pony_Zebra_Cutiemark"]/conditions/Or</xpath>
+					<xpath>Defs/AlienRace.RaceSettings[defName="Pony_BodyAddons_Races"]/universalBodyAddons/li[name="Pony_Zebra_Cutiemark"]/conditions/Or/Race[text()="Pony_Zebra"]</xpath>
 					<value>
 						<Or>
 							<Gene>Pony_Glyphmark</Gene>

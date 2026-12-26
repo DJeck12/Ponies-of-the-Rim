@@ -22,11 +22,28 @@ namespace PoniesOfTheRim.Flying
 
         private sealed class PawnFlightData
         {
-            public BodyDef body;
-            public CompPegasusFlightToggle toggle;
-            public CompPegasusFlightTimer timer;
+            public readonly ThingDef race;
+            public readonly BodyDef body;
+            public readonly HediffSet hediffSet;
+            public readonly List<ThingComp> comps;
+            public readonly int compCount;
+            public readonly CompPegasusFlightToggle toggle;
+            public readonly int toggleIndex;
+            public readonly CompPegasusFlightTimer timer;
+            public readonly int timerIndex;
             public int usableWingsCheckedAtTick = NeverChecked;
             public bool usableWings;
+
+            public PawnFlightData(Pawn pawn, BodyDef body)
+            {
+                race = pawn.def;
+                this.body = body;
+                hediffSet = pawn.health?.hediffSet;
+                comps = pawn.AllComps;
+                compCount = comps.Count;
+                toggle = FindCurrentComp<CompPegasusFlightToggle>(pawn, comps, out toggleIndex);
+                timer = FindCurrentComp<CompPegasusFlightTimer>(pawn, comps, out timerIndex);
+            }
         }
 
         private const int NeverChecked = -999999;
@@ -38,8 +55,6 @@ namespace PoniesOfTheRim.Flying
 
         private static readonly ConditionalWeakTable<Pawn, PawnFlightData> PerPawn =
             new ConditionalWeakTable<Pawn, PawnFlightData>();
-
-        private static readonly ConditionalWeakTable<Pawn, PawnFlightData>.CreateValueCallback CreateDataDelegate = CreateData;
 
         private static int _rebuildOffMainReported;
 
@@ -116,53 +131,104 @@ namespace PoniesOfTheRim.Flying
 
         public static bool HasWingsFast(Pawn pawn)
         {
-            return IsWingedBody(pawn?.kindDef?.race?.race?.body);
+            return IsWingedBody(PonyHelper.CurrentBody(pawn));
         }
 
         public static bool HasCutiemarkFast(Pawn pawn)
         {
-            return IsCutiemarkBody(pawn?.kindDef?.race?.race?.body);
+            return IsCutiemarkBody(PonyHelper.CurrentBody(pawn));
         }
+
+        private static bool CacheWritable => UnityData.IsInMainThread && MultiplayerCompat.TickCacheWritable;
 
         private static PawnFlightData GetValidated(Pawn pawn, BodyDef currentBody)
         {
-            PawnFlightData data = PerPawn.GetValue(pawn, CreateDataDelegate);
-            if (data.body != currentBody)
-                Rebuild(pawn, data, currentBody);
-            return data;
+            if (PerPawn.TryGetValue(pawn, out PawnFlightData data) && Matches(pawn, data, currentBody))
+                return data;
+
+            PawnFlightData current = new PawnFlightData(pawn, currentBody);
+            if (CacheWritable)
+            {
+                PonyThreadGuard.ReportIfOffMain("PonyFlightCache.Rebuild", ref _rebuildOffMainReported);
+                PerPawn.Remove(pawn);
+                PerPawn.Add(pawn, current);
+            }
+            return current;
         }
 
-        private static PawnFlightData CreateData(Pawn pawn)
+        private static bool Matches(Pawn pawn, PawnFlightData data, BodyDef body)
         {
-            PawnFlightData data = new PawnFlightData();
-            Rebuild(pawn, data, pawn.kindDef?.race?.race?.body);
-            return data;
+            List<ThingComp> comps = pawn.AllComps;
+            return data.race == pawn.def && data.body == body && data.hediffSet == pawn.health?.hediffSet
+                && ReferenceEquals(data.comps, comps) && data.compCount == comps.Count
+                && CompMatches(comps, data.toggleIndex, data.toggle)
+                && CompMatches(comps, data.timerIndex, data.timer);
         }
 
-        private static void Rebuild(Pawn pawn, PawnFlightData data, BodyDef body)
+        private static bool CompMatches<T>(List<ThingComp> comps, int index, T cached) where T : ThingComp
         {
-            PonyThreadGuard.ReportIfOffMain("PonyFlightCache.Rebuild", ref _rebuildOffMainReported);
-            data.toggle = pawn.TryGetComp<CompPegasusFlightToggle>();
-            data.timer = pawn.TryGetComp<CompPegasusFlightTimer>();
-            data.usableWingsCheckedAtTick = NeverChecked;
-            Volatile.Write(ref data.body, body);
+            if (index >= 0)
+                return ReferenceEquals(comps[index], cached);
+            for (int i = 0; i < comps.Count; i++)
+                if (comps[i] is T)
+                    return false;
+            return true;
+        }
+
+        private static T FindCurrentComp<T>(Pawn pawn, List<ThingComp> comps, out int index) where T : ThingComp
+        {
+            if (comps.Count == 0)
+            {
+                index = -1;
+                return null;
+            }
+            T preferred = pawn.TryGetComp<T>();
+            if (preferred != null)
+            {
+                for (int i = 0; i < comps.Count; i++)
+                    if (ReferenceEquals(comps[i], preferred))
+                    {
+                        index = i;
+                        return preferred;
+                    }
+            }
+            for (int i = 0; i < comps.Count; i++)
+                if (comps[i] is T current)
+                {
+                    index = i;
+                    return current;
+                }
+            index = -1;
+            return null;
+        }
+
+        private static void Forget(Pawn pawn)
+        {
+            if (CacheWritable)
+                PerPawn.Remove(pawn);
         }
 
         public static void Warmup(Pawn pawn)
         {
             if (pawn == null) return;
 
-            BodyDef body = pawn.kindDef?.race?.race?.body;
+            BodyDef body = PonyHelper.CurrentBody(pawn);
             if (IsWingedBody(body))
                 GetValidated(pawn, body);
+            else
+                Forget(pawn);
         }
 
         public static CompPegasusFlightToggle GetToggle(Pawn pawn)
         {
             if (pawn == null) return null;
 
-            BodyDef body = pawn.kindDef?.race?.race?.body;
-            if (!IsWingedBody(body)) return null;
+            BodyDef body = PonyHelper.CurrentBody(pawn);
+            if (!IsWingedBody(body))
+            {
+                Forget(pawn);
+                return null;
+            }
             return GetValidated(pawn, body).toggle;
         }
 
@@ -170,8 +236,12 @@ namespace PoniesOfTheRim.Flying
         {
             if (pawn == null) return null;
 
-            BodyDef body = pawn.kindDef?.race?.race?.body;
-            if (!IsWingedBody(body)) return null;
+            BodyDef body = PonyHelper.CurrentBody(pawn);
+            if (!IsWingedBody(body))
+            {
+                Forget(pawn);
+                return null;
+            }
             return GetValidated(pawn, body).timer;
         }
 
@@ -179,8 +249,12 @@ namespace PoniesOfTheRim.Flying
         {
             if (p == null) return false;
 
-            BodyDef body = p.kindDef?.race?.race?.body;
-            if (!IsWingedBody(body)) return false;
+            BodyDef body = PonyHelper.CurrentBody(p);
+            if (!IsWingedBody(body))
+            {
+                Forget(p);
+                return false;
+            }
             if (!p.Spawned || p.Dead || p.Downed) return false;
 
             PawnFlightData data = GetValidated(p, body);
@@ -195,8 +269,12 @@ namespace PoniesOfTheRim.Flying
         {
             if (pawn == null) return false;
 
-            BodyDef body = pawn.kindDef?.race?.race?.body;
-            if (!IsWingedBody(body)) return false;
+            BodyDef body = PonyHelper.CurrentBody(pawn);
+            if (!IsWingedBody(body))
+            {
+                Forget(pawn);
+                return false;
+            }
             return UsableWingsCached(pawn, GetValidated(pawn, body));
         }
 
@@ -221,7 +299,7 @@ namespace PoniesOfTheRim.Flying
         private static bool ComputeUsableWings(Pawn pawn)
         {
             HediffSet hediffSet = pawn.health?.hediffSet;
-            BodyDef body = pawn.RaceProps?.body;
+            BodyDef body = PonyHelper.CurrentBody(pawn);
             if (hediffSet == null || body == null) return false;
 
             if (!WingPartsByBody.TryGetValue(body, out WingParts wings)) return true;

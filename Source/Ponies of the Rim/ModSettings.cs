@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Xml;
 using PoniesOfTheRim.Abilities;
+using PoniesOfTheRim.PatchOperation;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -28,9 +27,16 @@ namespace PoniesOfTheRim
 
         public Dictionary<string, bool> abilityToggles = new();
 
+        public bool AbilitiesEnabled => classical && abilities;
+        public bool FoodGenesEnabled => classical && enableFoodGenes;
+        public bool FoodDebuffsEnabled => FoodGenesEnabled && enableFoodDebuffs;
+        public bool FlyOverObstaclesPlayerEnabled => classical && pegasusFlyOverObstaclesPlayer;
+        public bool FlyOverObstaclesAIEnabled => classical && pegasusFlyOverObstaclesAI;
+        public bool CombatManeuversAIEnabled => classical && pegasusCombatManeuversAI;
+
         public bool IsAbilityEnabled(string abilityDefName)
         {
-            if (!abilities)
+            if (!AbilitiesEnabled)
                 return false;
             return !abilityToggles.TryGetValue(abilityDefName, out bool val) || val;
         }
@@ -108,7 +114,7 @@ namespace PoniesOfTheRim
 
         private Dictionary<string, bool> _patchSnapshot = new();
 
-        private bool _patchTogglesScanned;
+        private int _patchRegistryVersion = -1;
 
         private int currentTab = 0;
         private Vector2 generalScroll = Vector2.zero;
@@ -120,6 +126,7 @@ namespace PoniesOfTheRim
         public PoniesOfTheRimSettings(ModContentPack content) : base(content)
         {
             settings = GetSettings<PoniesOfTheRimSettingsData>();
+            PatchToggleBootstrap.Initialize();
         }
 
         public static void RegisterAbilityToggle(string defName, bool defaultEnabled)
@@ -131,102 +138,8 @@ namespace PoniesOfTheRim
 
         private void InitializePatchToggles()
         {
-            int togglesFound = 0;
-            int filesParsed = 0;
-            foreach (ModContentPack mod in LoadedModManager.RunningModsListForReading)
-            {
-                foreach (string patchDir in CandidatePatchDirs(mod))
-                {
-                    if (!Directory.Exists(patchDir))
-                    {
-                        continue;
-                    }
-                    string[] files;
-                    try
-                    {
-                        files = Directory.GetFiles(patchDir, "*.xml", SearchOption.AllDirectories);
-                    }
-                    catch (Exception ex)
-                    {
-                        PonyLog.Warn($"Settings: cannot list patches in {patchDir}: {ex.Message}");
-                        continue;
-                    }
-                    foreach (string file in files)
-                    {
-                        try
-                        {
-                            string raw = File.ReadAllText(file);
-                            if (!raw.Contains("PoniesOfTheRim.PatchOperation.PatchOperationToggleable"))
-                            {
-                                continue;
-                            }
-                            filesParsed++;
-                            XmlDocument doc = new XmlDocument();
-                            doc.LoadXml(raw);
-                            XmlNodeList ops = doc.SelectNodes("//*[starts-with(@Class,'PoniesOfTheRim.PatchOperation.PatchOperationToggleable')]");
-                            if (ops == null)
-                            {
-                                continue;
-                            }
-                            foreach (XmlNode op in ops)
-                            {
-                                string id = op.SelectSingleNode("settingId")?.InnerText?.Trim();
-                                if (string.IsNullOrEmpty(id))
-                                {
-                                    continue;
-                                }
-                                bool defaultState = true;
-                                XmlNode defNode = op.SelectSingleNode("defaultState");
-                                if (defNode != null)
-                                {
-                                    bool.TryParse(defNode.InnerText.Trim(), out defaultState);
-                                }
-                                string label = op.SelectSingleNode("label")?.InnerText?.Trim();
-                                string description = op.SelectSingleNode("description")?.InnerText?.Trim();
-                                if (Prefs.DevMode && defaultPatchToggles.TryGetValue(id, out bool prev) && prev != defaultState)
-                                {
-                                    PonyLog.Warn($"Settings: {id} has different defaultState values in different files, using the last one");
-                                }
-                                patchLabels[id] = ((!string.IsNullOrEmpty(label)) ? label : id);
-                                patchDescriptions[id] = description ?? string.Empty;
-                                defaultPatchToggles[id] = defaultState;
-                                if (!settings.patchToggles.ContainsKey(id))
-                                {
-                                    settings.patchToggles[id] = defaultState;
-                                }
-                                togglesFound++;
-                            }
-                        }
-                        catch (Exception ex)
-                        {
-                            PonyLog.Warn($"Settings: cannot read {file}: {ex.Message}");
-                        }
-                    }
-                }
-            }
-            PonyLog.Trace($"Settings: {togglesFound} patch toggles in {filesParsed} files");
-            _patchSnapshot = new Dictionary<string, bool>(settings.patchToggles);
-        }
-
-        private static IEnumerable<string> CandidatePatchDirs(ModContentPack mod)
-        {
-            string root = mod.RootDir;
-            yield return Path.Combine(root, "Patches");
-            yield return Path.Combine(root, "ModPatches");
-            string[] subDirs;
-            try
-            {
-                subDirs = Directory.GetDirectories(root);
-            }
-            catch
-            {
-                yield break;
-            }
-            foreach (string sub in subDirs)
-            {
-                yield return Path.Combine(sub, "Patches");
-                yield return Path.Combine(sub, "ModPatches");
-            }
+            _patchSnapshot = PatchToggleRegistry.CopyToSettings(settings, defaultPatchToggles,
+                patchLabels, patchDescriptions, out _patchRegistryVersion);
         }
 
         public override string SettingsCategory() => "SettingsPoniesOfTheRim".Translate();
@@ -247,11 +160,8 @@ namespace PoniesOfTheRim
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
-            if (!_patchTogglesScanned)
-            {
-                _patchTogglesScanned = true;
+            if (_patchRegistryVersion != PatchToggleRegistry.Version)
                 InitializePatchToggles();
-            }
 
             List<TabRecord> tabs = new()
             {
@@ -273,7 +183,7 @@ namespace PoniesOfTheRim
         {
             float lineHeight = Text.LineHeight + 4f;
             float baseLines = 8f;
-            float abilityLines = settings.abilities && abilitiesExpanded
+            float abilityLines = settings.classical && settings.abilities && abilitiesExpanded
                 ? settings.abilityToggles.Count + 1f : 1f;
             float dietLines = settings.classical && settings.enableFoodGenes && dietExpanded
                 ? 2f : 1f;
@@ -369,13 +279,6 @@ namespace PoniesOfTheRim
             GUI.color = Color.white;
 
             ls.Gap(ls.verticalSpacing);
-        }
-
-        private static void SetAllFlightOptions(bool on)
-        {
-            settings.pegasusFlyOverObstaclesPlayer = on;
-            settings.pegasusFlyOverObstaclesAI = on;
-            settings.pegasusCombatManeuversAI = on;
         }
 
         internal static MultiCheckboxState FlightGroupState(bool flyOverPlayer, bool flyOverAI, bool maneuversAI,
@@ -477,13 +380,7 @@ namespace PoniesOfTheRim
                 "SettingsToolTipClassical".Translate(), 0, 1);
 
             if (!settings.classical)
-            {
-                settings.ClassicalSettingsToggle(false);
-                settings.enableFoodGenes = false;
-                settings.enableFoodDebuffs = false;
-                SetAllFlightOptions(false);
                 return;
-            }
 
             DrawCollapsibleHeader(
                 ls,
@@ -531,10 +428,6 @@ namespace PoniesOfTheRim
                     "         └► " + "Pony_SettingsFoodDebuffs".Translate(),
                     ref settings.enableFoodDebuffs,
                     "Pony_SettingsToolTipFoodDebuffs".Translate(), 0, 1);
-            }
-            else if (!settings.enableFoodGenes)
-            {
-                settings.enableFoodDebuffs = false;
             }
 
             DrawFlightGroup(ls);

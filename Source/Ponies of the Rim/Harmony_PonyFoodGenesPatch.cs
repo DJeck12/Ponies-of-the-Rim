@@ -15,7 +15,7 @@ namespace PoniesOfTheRim
 
             var settings = LoadedModManager.GetMod<PoniesOfTheRimSettings>().GetSettings<PoniesOfTheRimSettingsData>();
 
-            if (!settings.enableFoodDebuffs || ingester?.genes == null)
+            if (!settings.FoodDebuffsEnabled || ingester?.genes == null)
             {
                 return;
             }

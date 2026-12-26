@@ -58,7 +58,7 @@ namespace PoniesOfTheRim.Flying
             get
             {
                 PoniesOfTheRimSettingsData settings = PoniesOfTheRimSettings.settings;
-                if (settings != null && !settings.pegasusCombatManeuversAI)
+                if (settings != null && !settings.CombatManeuversAIEnabled)
                     return false;
                 return !CombatExtendedCompatability.Active;
             }

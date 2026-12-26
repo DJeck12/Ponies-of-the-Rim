@@ -76,8 +76,22 @@ namespace PoniesOfTheRim
 
             // names
             TryPatch(
-                AccessTools.PropertyGetter(typeof(NameTriple), nameof(NameTriple.IsValid)),
-                postfix: new HarmonyMethod(typeof(Patch_DialogNamePawn_SingleName), nameof(Patch_DialogNamePawn_SingleName.IsValid_Postfix)));
+                AccessTools.Method(typeof(Dialog_NamePawn), nameof(Dialog_NamePawn.DoWindowContents),
+                    new[] { typeof(UnityEngine.Rect) }),
+                transpiler: new HarmonyMethod(typeof(Patch_DialogNamePawn_SingleName), nameof(Patch_DialogNamePawn_SingleName.DoWindowContents_Transpiler)));
+            TryPatch(
+                AccessTools.Method(typeof(Page_ConfigureStartingPawns), "CanDoNext", Type.EmptyTypes),
+                transpiler: new HarmonyMethod(typeof(Patch_DialogNamePawn_SingleName), nameof(Patch_DialogNamePawn_SingleName.CanDoNext_Transpiler)));
+
+            if (Pony_DefOf.Pony_ChangelingHive != null || Pony_DefOf.Pony_ChangedlingHive != null)
+            {
+                TryPatch(
+                    AccessTools.Method(typeof(Faction), nameof(Faction.TryGenerateNewLeader), Type.EmptyTypes),
+                    postfix: new HarmonyMethod(typeof(HiveFactionNamePatch), nameof(HiveFactionNamePatch.TryGenerateNewLeader_Postfix)));
+                TryPatch(
+                    AccessTools.Method(typeof(Faction), nameof(Faction.ExposeData), Type.EmptyTypes),
+                    postfix: new HarmonyMethod(typeof(HiveFactionNamePatch), nameof(HiveFactionNamePatch.ExposeData_Postfix)));
+            }
 
             // body
             TryPatch(
@@ -116,6 +130,26 @@ namespace PoniesOfTheRim
             TryPatch(
                 AccessTools.Method(typeof(FactionDialogMaker), "FactionDialogFor"),
                 postfix: new HarmonyMethod(typeof(CommsConsolePatch), nameof(CommsConsolePatch.CommsConsolePostfix)));
+            bool queuedReceiptSaveReady = TryPatch(
+                AccessTools.Method(typeof(QueuedIncident), nameof(QueuedIncident.ExposeData), Type.EmptyTypes),
+                postfix: new HarmonyMethod(typeof(CommsQueuedIncidentHooks), nameof(CommsQueuedIncidentHooks.ExposeData_Postfix)));
+            bool queuedReceiptOutcomeReady = TryPatch(
+                AccessTools.Method(typeof(Storyteller), "TryFire", new[] { typeof(FiringIncident), typeof(bool) }),
+                prefix: new HarmonyMethod(typeof(CommsQueuedIncidentHooks), nameof(CommsQueuedIncidentHooks.TryFire_Prefix))
+                {
+                    priority = Priority.First
+                },
+                finalizer: new HarmonyMethod(typeof(CommsQueuedIncidentHooks), nameof(CommsQueuedIncidentHooks.TryFire_Finalizer))
+                {
+                    priority = Priority.Last
+                });
+            CommsQueuedIncidentHooks.Enabled = queuedReceiptSaveReady && queuedReceiptOutcomeReady;
+            TryPatch(
+                AccessTools.Method(typeof(IncidentQueue), nameof(IncidentQueue.Clear), Type.EmptyTypes),
+                postfix: new HarmonyMethod(typeof(CommsQueuedIncidentHooks), nameof(CommsQueuedIncidentHooks.QueueChanged_Postfix)));
+            TryPatch(
+                AccessTools.Method(typeof(IncidentQueue), nameof(IncidentQueue.Notify_MapRemoved), new[] { typeof(Map) }),
+                postfix: new HarmonyMethod(typeof(CommsQueuedIncidentHooks), nameof(CommsQueuedIncidentHooks.QueueChanged_Postfix)));
             TryPatch(
                 AccessTools.Method(typeof(QuestNode_GetFaction), "IsGoodFaction"),
                 postfix: new HarmonyMethod(typeof(QuestFactionPatches), nameof(QuestFactionPatches.IsGoodFaction_Postfix)));
@@ -186,6 +220,37 @@ namespace PoniesOfTheRim
             TryPatch(
                 Patch_StartingPawns_ScenarioReset.ResolveTarget(),
                 postfix: new HarmonyMethod(typeof(Patch_StartingPawns_ScenarioReset), nameof(Patch_StartingPawns_ScenarioReset.Postfix)));
+
+            bool initialHealthReady = TryPatch(
+                AccessTools.Method(typeof(PawnGenerator), "GenerateInitialHediffs",
+                    new[] { typeof(Pawn), typeof(PawnGenerationRequest) }),
+                prefix: new HarmonyMethod(typeof(StartingAnimalCleanGeneration), nameof(StartingAnimalCleanGeneration.InitialHediffs_Prefix))
+                {
+                    priority = Priority.High
+                },
+                finalizer: new HarmonyMethod(typeof(StartingAnimalCleanGeneration), nameof(StartingAnimalCleanGeneration.InitialHediffs_Finalizer)));
+            bool oldAgeReady = TryPatch(
+                AccessTools.Method(typeof(AgeInjuryUtility), "GenerateRandomOldAgeInjuries",
+                    new[] { typeof(Pawn), typeof(bool) }),
+                prefix: new HarmonyMethod(typeof(StartingAnimalCleanGeneration), nameof(StartingAnimalCleanGeneration.RandomHealthProblems_Prefix))
+                {
+                    priority = Priority.High
+                });
+            bool birthdayReady = TryPatch(
+                AccessTools.Method(typeof(HediffGiver_Birthday), "TryApplyAndSimulateSeverityChange",
+                    new[] { typeof(Pawn), typeof(float), typeof(bool) }),
+                prefix: new HarmonyMethod(typeof(StartingAnimalCleanGeneration), nameof(StartingAnimalCleanGeneration.RandomHealthProblems_Prefix))
+                {
+                    priority = Priority.High
+                });
+            bool techHediffsReady = TryPatch(
+                AccessTools.Method(typeof(PawnTechHediffsGenerator), "GenerateTechHediffsFor",
+                    new[] { typeof(Pawn) }),
+                prefix: new HarmonyMethod(typeof(StartingAnimalCleanGeneration), nameof(StartingAnimalCleanGeneration.TechHediffs_Prefix))
+                {
+                    priority = Priority.High
+                });
+            StartingAnimalCleanGeneration.Enabled = initialHealthReady && oldAgeReady && birthdayReady && techHediffsReady;
         }
 
         private static void RegisterBiotechPatches()
@@ -193,6 +258,28 @@ namespace PoniesOfTheRim
             if (!ModsConfig.BiotechActive)
             {
                 return;
+            }
+
+            if (PonyFurskinPatch.Available)
+            {
+                TryPatch(
+                    AccessTools.Method(typeof(PawnRenderNode_Fur), nameof(PawnRenderNode_Fur.ColorFor), new[] { typeof(Pawn) }),
+                    postfix: new HarmonyMethod(typeof(PonyFurskinPatch), nameof(PonyFurskinPatch.ColorFor_Postfix)));
+
+                if (PonyFurskinPatch.LinksSkinToHair)
+                {
+                    TryPatch(
+                        AccessTools.Method(typeof(Pawn_GeneTracker), "Notify_GenesChanged", new[] { typeof(GeneDef) }),
+                        prefix: new HarmonyMethod(typeof(PonyFurskinPatch), nameof(PonyFurskinPatch.CaptureSkin_Prefix)),
+                        postfix: new HarmonyMethod(typeof(PonyFurskinPatch), nameof(PonyFurskinPatch.GenesChanged_Postfix)));
+                    TryPatch(
+                        AccessTools.PropertySetter(typeof(Pawn_StoryTracker), nameof(Pawn_StoryTracker.HairColor)),
+                        prefix: new HarmonyMethod(typeof(PonyFurskinPatch), nameof(PonyFurskinPatch.CaptureSkin_Prefix)),
+                        postfix: new HarmonyMethod(typeof(PonyFurskinPatch), nameof(PonyFurskinPatch.HairColorSetter_Postfix)));
+                    TryPatch(
+                        AccessTools.Method(typeof(Pawn_GeneTracker), nameof(Pawn_GeneTracker.ExposeData), Type.EmptyTypes),
+                        postfix: new HarmonyMethod(typeof(PonyFurskinPatch), nameof(PonyFurskinPatch.ExposeData_Postfix)));
+                }
             }
 
             // Egg laying
@@ -255,27 +342,30 @@ namespace PoniesOfTheRim
             FurCompatibilityPatch.EnsurePonyFurPaths();
         }
 
-        private static void TryPatch(
+        private static bool TryPatch(
             MethodBase original,
             HarmonyMethod prefix = null,
             HarmonyMethod postfix = null,
-            HarmonyMethod transpiler = null)
+            HarmonyMethod transpiler = null,
+            HarmonyMethod finalizer = null)
         {
             if (original == null)
             {
                 _failed++;
-                PonyLog.Error($"Core: target of {Describe(prefix ?? postfix ?? transpiler)} not found, skipped");
-                return;
+                PonyLog.Error($"Core: target of {Describe(prefix ?? postfix ?? transpiler ?? finalizer)} not found, skipped");
+                return false;
             }
             try
             {
-                Harmony.Patch(original, prefix, postfix, transpiler);
+                Harmony.Patch(original, prefix, postfix, transpiler, finalizer);
                 _patched++;
+                return true;
             }
             catch (Exception ex)
             {
                 _failed++;
-                PonyLog.Error($"Core: {Describe(prefix ?? postfix ?? transpiler)} failed on {original.DeclaringType?.Name}.{original.Name}\n{ex}");
+                PonyLog.Error($"Core: {Describe(prefix ?? postfix ?? transpiler ?? finalizer)} failed on {original.DeclaringType?.Name}.{original.Name}\n{ex}");
+                return false;
             }
         }
 

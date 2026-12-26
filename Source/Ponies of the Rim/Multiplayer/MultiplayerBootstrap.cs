@@ -56,18 +56,18 @@ namespace PoniesOfTheRim.Multiplayer
         private static void PatchStylingStationDummyPawn()
         {
             TryPatch(
-                AccessTools.Constructor(typeof(Dialog_StylingStation), new[] { typeof(Pawn), typeof(Thing) }),
-                prefix: new HarmonyMethod(typeof(Patch_StylingDialogDummyPawn_Genes), nameof(Patch_StylingDialogDummyPawn_Genes.Prefix)));
+                () => AccessTools.Constructor(typeof(Dialog_StylingStation), new[] { typeof(Pawn), typeof(Thing) }),
+                prefix: () => new HarmonyMethod(typeof(Patch_StylingDialogDummyPawn_Genes), nameof(Patch_StylingDialogDummyPawn_Genes.Prefix)));
             TryPatch(
-                AccessTools.Method(typeof(ExtendedGraphicsPawnWrapper), nameof(ExtendedGraphicsPawnWrapper.HasGene)),
-                prefix: new HarmonyMethod(typeof(Patch_ExtendedGraphicsPawnWrapper_HasGene), nameof(Patch_ExtendedGraphicsPawnWrapper_HasGene.Prefix)));
+                () => AccessTools.Method(typeof(ExtendedGraphicsPawnWrapper), nameof(ExtendedGraphicsPawnWrapper.HasGene)),
+                prefix: () => new HarmonyMethod(typeof(Patch_ExtendedGraphicsPawnWrapper_HasGene), nameof(Patch_ExtendedGraphicsPawnWrapper_HasGene.Prefix)));
         }
 
         private static void PatchAbilityIdAudit()
         {
             TryPatch(
-                ResolveGainAbility(),
-                postfix: new HarmonyMethod(typeof(Patch_AbilityGrantAudit), nameof(Patch_AbilityGrantAudit.Postfix)));
+                () => ResolveGainAbility(),
+                postfix: () => new HarmonyMethod(typeof(Patch_AbilityGrantAudit), nameof(Patch_AbilityGrantAudit.Postfix)));
         }
 
         private static MethodInfo ResolveGainAbility()
@@ -97,26 +97,36 @@ namespace PoniesOfTheRim.Multiplayer
         }
 
         private static void TryPatch(
-            MethodBase original,
-            HarmonyMethod prefix = null,
-            HarmonyMethod postfix = null,
-            HarmonyMethod transpiler = null)
+            Func<MethodBase> resolveOriginal,
+            Func<HarmonyMethod> prefix = null,
+            Func<HarmonyMethod> postfix = null,
+            Func<HarmonyMethod> transpiler = null)
         {
-            if (original == null)
-            {
-                _failed++;
-                PonyLog.Error($"MP: target of {Describe(prefix ?? postfix ?? transpiler)} not found, skipped");
-                return;
-            }
+            MethodBase original = null;
+            HarmonyMethod prefixPatch = null;
+            HarmonyMethod postfixPatch = null;
+            HarmonyMethod transpilerPatch = null;
             try
             {
-                Harmony.Patch(original, prefix, postfix, transpiler);
+                original = resolveOriginal?.Invoke();
+                prefixPatch = prefix?.Invoke();
+                postfixPatch = postfix?.Invoke();
+                transpilerPatch = transpiler?.Invoke();
+                if (original == null)
+                {
+                    _failed++;
+                    PonyLog.Error($"MP: target of {Describe(prefixPatch ?? postfixPatch ?? transpilerPatch)} not found, skipped");
+                    return;
+                }
+                Harmony.Patch(original, prefixPatch, postfixPatch, transpilerPatch, null);
                 _patched++;
             }
             catch (Exception ex)
             {
                 _failed++;
-                PonyLog.Error($"MP: {Describe(prefix ?? postfix ?? transpiler)} failed on {original.DeclaringType?.Name}.{original.Name}\n{ex}");
+                string target = original == null ? "unresolved target" : original.DeclaringType?.Name + "." + original.Name;
+                PonyLog.Error($"MP: {Describe(prefixPatch ?? postfixPatch ?? transpilerPatch)} failed on {target}\n{ex}");
+                return;
             }
         }
 

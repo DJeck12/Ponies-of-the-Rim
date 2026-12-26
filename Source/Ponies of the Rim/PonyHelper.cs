@@ -63,13 +63,18 @@ namespace PoniesOfTheRim
             return pawn != null && IsPonyRace(pawn.def);
         }
 
+        internal static BodyDef CurrentBody(Pawn pawn)
+        {
+            return pawn?.def == null ? null : pawn.RaceProps?.body;
+        }
+
         private static bool HasBody(this Pawn pawn, BodyDef body)
         {
             if (body == null)
             {
                 return false;
             }
-            return pawn?.kindDef?.race?.race?.body == body;
+            return CurrentBody(pawn) == body;
         }
 
         public static bool IsEarthpony(this Pawn pawn)

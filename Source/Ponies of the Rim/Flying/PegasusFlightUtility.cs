@@ -87,11 +87,13 @@ namespace PoniesOfTheRim.Flying
         public static bool CanFlyOverObstacles(Pawn pawn)
         {
             PoniesOfTheRimSettingsData settings = PoniesOfTheRimSettings.settings;
-            if (settings == null || pawn == null) return true;
+            if (settings == null) return true;
+            if (!settings.classical) return false;
+            if (pawn == null) return true;
 
             if (pawn.Faction == null || !pawn.Faction.IsPlayer)
-                return settings.pegasusFlyOverObstaclesAI;
-            return settings.pegasusFlyOverObstaclesPlayer;
+                return settings.FlyOverObstaclesAIEnabled;
+            return settings.FlyOverObstaclesPlayerEnabled;
         }
 
         public static bool IsFlyingOverObstacles(Pawn p)

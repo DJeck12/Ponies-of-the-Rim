@@ -404,8 +404,7 @@ namespace PoniesOfTheRim.Flying
                 archotech == 1 && bionic >= 1 ? 1f / 7f :
                 archotech == 1 ? 1f / 5f :
                 bionic >= 2 ? 1f / 4f :
-                bionic == 1 ? 1f / 2f :
-                                                1f;
+                bionic == 1 ? 1f / 2f : 1f;
 
             _cachedDrainMult = tier * extMult;
         }

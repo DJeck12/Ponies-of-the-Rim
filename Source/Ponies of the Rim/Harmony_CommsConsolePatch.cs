@@ -122,17 +122,26 @@ namespace PoniesOfTheRim
                     var capturedDef = incidentDef;
                     var capturedKey = cooldownKey;
                     bool requestSucceeded = false;
+                    CommsRequestReceipt requestReceipt = null;
 
                     incidentOption.action = () =>
                     {
-                        requestSucceeded = ExecuteIncident(capturedDef, capturedIncident, faction, cooldownComp, capturedKey);
+                        requestSucceeded = ExecuteIncident(capturedDef, capturedIncident, faction, cooldownComp, capturedKey, out requestReceipt);
                         if (requestSucceeded)
                         {
                             DisableAfterUse(incidentOption, faction, capturedIncident.minGoodwill, capturedIncident.goodwillCost, cooldownComp, capturedKey, capturedIncident.cooldownDays);
+                            requestReceipt?.BindOption(incidentOption, capturedIncident.minGoodwill, capturedIncident.cooldownDays);
+                        }
+                        else
+                        {
+                            RefreshRequestAvailability(incidentOption, faction, capturedIncident.minGoodwill, cooldownComp, capturedKey, capturedIncident.cooldownDays);
                         }
                     };
 
-                    incidentOption.linkLateBind = () => requestSucceeded ? incidentNode : localResult;
+                    incidentOption.linkLateBind = () => requestSucceeded
+                        && (requestReceipt == null || (!requestReceipt.refundPending
+                            && (!requestReceipt.settled || requestReceipt.succeeded)))
+                        ? incidentNode : localResult;
                     incidentOption.resolveTree = false;
                 }
 
@@ -198,17 +207,26 @@ namespace PoniesOfTheRim
                     var capturedValidQuests = validQuests;
                     var capturedKey = cooldownKey;
                     bool requestSucceeded = false;
+                    CommsRequestReceipt requestReceipt = null;
 
                     questOption.action = () =>
                     {
-                        requestSucceeded = ExecuteQuest(capturedValidQuests, capturedQuestSet, faction, cooldownComp, capturedKey);
+                        requestSucceeded = ExecuteQuest(capturedValidQuests, capturedQuestSet, faction, cooldownComp, capturedKey, out requestReceipt);
                         if (requestSucceeded)
                         {
                             DisableAfterUse(questOption, faction, capturedQuestSet.minGoodwill, capturedQuestSet.goodwillCost, cooldownComp, capturedKey, capturedQuestSet.cooldownDays);
+                            requestReceipt?.BindOption(questOption, capturedQuestSet.minGoodwill, capturedQuestSet.cooldownDays);
+                        }
+                        else
+                        {
+                            RefreshRequestAvailability(questOption, faction, capturedQuestSet.minGoodwill, cooldownComp, capturedKey, capturedQuestSet.cooldownDays);
                         }
                     };
 
-                    questOption.linkLateBind = () => requestSucceeded ? questNode : localResult;
+                    questOption.linkLateBind = () => requestSucceeded
+                        && (requestReceipt == null || (!requestReceipt.refundPending
+                            && (!requestReceipt.settled || requestReceipt.succeeded)))
+                        ? questNode : localResult;
                     questOption.resolveTree = false;
                 }
 
@@ -216,8 +234,10 @@ namespace PoniesOfTheRim
             }
         }
 
-        private static bool ExecuteIncident(IncidentDef incidentDef, IncidentSettings incident, Faction faction, FactionIncidentCooldown cooldownComp, CooldownKey cooldownKey)
+        private static bool ExecuteIncident(IncidentDef incidentDef, IncidentSettings incident, Faction faction, FactionIncidentCooldown cooldownComp, CooldownKey cooldownKey, out CommsRequestReceipt receipt)
         {
+            receipt = null;
+            if (!IsRequestAllowed(faction, incident.minGoodwill, cooldownComp, cooldownKey, incident.cooldownDays)) return false;
             try
             {
                 IncidentParms parms = StorytellerUtility.DefaultParmsNow(incidentDef.category, Find.CurrentMap);
@@ -228,9 +248,17 @@ namespace PoniesOfTheRim
 
                 if (delayTicks > 0)
                 {
+                    if (!CommsQueuedIncidentHooks.Enabled)
+                    {
+                        PonyLog.WarnOnce("Comms.QueueHooksUnavailable",
+                            "Comms: queued incident tracking unavailable, delayed request cancelled before payment");
+                        return false;
+                    }
                     FiringIncident firingInc = new FiringIncident(incidentDef, null, parms);
                     QueuedIncident qi = new QueuedIncident(firingInc, Find.TickManager.TicksGame + delayTicks);
-                    Find.Storyteller.incidentQueue.Add(qi);
+                    if (!Find.Storyteller.incidentQueue.Add(qi)) return false;
+                    receipt = new CommsRequestReceipt { faction = faction, cooldownDefName = cooldownKey.defName };
+                    CommsQueuedIncidentHooks.Attach(qi, receipt);
                 }
                 else if (!incidentDef.Worker.TryExecute(parms))
                 {
@@ -243,20 +271,14 @@ namespace PoniesOfTheRim
                 return false;
             }
 
-            if (incident.cooldownDays > 0)
-            {
-                cooldownComp.lastTimes[cooldownKey] = Find.TickManager.TicksGame;
-            }
-
-            if (incident.goodwillCost > 0)
-            {
-                faction.TryAffectGoodwillWith(Faction.OfPlayer, -incident.goodwillCost);
-            }
+            cooldownComp.RecordRequestPayment(cooldownKey, incident.cooldownDays, incident.goodwillCost, receipt);
             return true;
         }
 
-        private static bool ExecuteQuest(List<QuestScriptDef> validQuests, QuestSettings questSet, Faction faction, FactionIncidentCooldown cooldownComp, CooldownKey cooldownKey)
+        private static bool ExecuteQuest(List<QuestScriptDef> validQuests, QuestSettings questSet, Faction faction, FactionIncidentCooldown cooldownComp, CooldownKey cooldownKey, out CommsRequestReceipt receipt)
         {
+            receipt = null;
+            if (!IsRequestAllowed(faction, questSet.minGoodwill, cooldownComp, cooldownKey, questSet.cooldownDays)) return false;
             try
             {
                 QuestScriptDef chosenQuest = validQuests.RandomElement();
@@ -264,11 +286,13 @@ namespace PoniesOfTheRim
 
                 if (delayTicks > 0)
                 {
+                    receipt = new CommsRequestReceipt { faction = faction, cooldownDefName = cooldownKey.defName };
                     DelayedQuest delayed = new DelayedQuest
                     {
                         questDefName = chosenQuest.defName,
                         faction = faction,
-                        fireTick = Find.TickManager.TicksGame + delayTicks
+                        fireTick = Find.TickManager.TicksGame + delayTicks,
+                        receipt = receipt
                     };
                     cooldownComp.delayedQuests.Add(delayed);
                 }
@@ -283,15 +307,7 @@ namespace PoniesOfTheRim
                 return false;
             }
 
-            if (questSet.cooldownDays > 0)
-            {
-                cooldownComp.lastTimes[cooldownKey] = Find.TickManager.TicksGame;
-            }
-
-            if (questSet.goodwillCost > 0)
-            {
-                faction.TryAffectGoodwillWith(Faction.OfPlayer, -questSet.goodwillCost);
-            }
+            cooldownComp.RecordRequestPayment(cooldownKey, questSet.cooldownDays, questSet.goodwillCost, receipt);
             return true;
         }
 
@@ -300,7 +316,7 @@ namespace PoniesOfTheRim
             TryGenerateQuestWithFaction(questScriptDef, faction);
         }
 
-        private static bool TryGenerateQuestWithFaction(QuestScriptDef questScriptDef, Faction faction)
+        internal static bool TryGenerateQuestWithFaction(QuestScriptDef questScriptDef, Faction faction)
         {
             Faction previousFaction = CommsQuestContext.TargetFaction;
             bool questAdded = false;
@@ -318,7 +334,7 @@ namespace PoniesOfTheRim
                     slate.Set("asker", faction.leader);
                 }
 
-                Settlement settlement = FindBestSettlementForFaction(faction);
+                Settlement settlement = CommsQuestSettlementUtility.FindBest(faction, Find.CurrentMap);
                 if (settlement != null)
                 {
                     slate.Set("settlement", settlement);
@@ -330,34 +346,28 @@ namespace PoniesOfTheRim
                     PonyLog.Trace($"Comms: quest {questScriptDef?.defName} for {faction?.Name} returned no quest");
                     return false;
                 }
-                Find.QuestManager.Add(quest);
-                questAdded = true;
+                try
+                {
+                    Find.QuestManager.Add(quest);
+                }
+                finally
+                {
+                    questAdded = Find.QuestManager.Contains(quest);
+                }
+                if (!questAdded) return false;
                 QuestUtility.SendLetterQuestAvailable(quest);
                 return true;
             }
             catch (Exception ex)
             {
                 string failure = questAdded ? "created, but notification failed" : "not created";
-                PonyLog.Error($"Comms: quest {questScriptDef?.defName} for {faction?.Name} {failure}\n{ex}");
+                PonyLog.ErrorCaught($"Comms: quest {questScriptDef?.defName} for {faction?.Name} {failure}", ex);
                 return questAdded;
             }
             finally
             {
                 CommsQuestContext.TargetFaction = previousFaction;
             }
-        }
-
-        private static Settlement FindBestSettlementForFaction(Faction faction)
-        {
-            Map playerMap = Find.CurrentMap;
-            if (playerMap == null) return null;
-
-            int playerTile = playerMap.Tile;
-
-            return Find.WorldObjects.Settlements
-                .Where(s => s.Faction == faction && !s.Faction.IsPlayer)
-                .OrderBy(s => Find.WorldGrid.ApproxDistanceInTiles(playerTile, s.Tile))
-                .FirstOrDefault();
         }
 
         private static string GetOptionText(DiaOption option)
@@ -447,6 +457,30 @@ namespace PoniesOfTheRim
             }
 
             option.disabledReason = newReason ?? (string)"PonyComms_RequestDone".Translate();
+        }
+
+        private static bool IsRequestAllowed(Faction faction, int minGoodwill, FactionIncidentCooldown cooldownComp, CooldownKey cooldownKey, float cooldownDays)
+        {
+            bool canTrigger = true;
+            string reason = null;
+            CheckGoodwillCondition(faction, minGoodwill, 0, ref canTrigger, ref reason);
+            CheckCooldownCondition(cooldownComp, cooldownKey, cooldownDays, ref canTrigger, ref reason);
+            return canTrigger;
+        }
+
+        internal static void RefreshRequestAvailability(DiaOption option, Faction faction, int minGoodwill, FactionIncidentCooldown cooldownComp, CooldownKey cooldownKey, float cooldownDays)
+        {
+            if (faction == null)
+            {
+                option.disabled = true;
+                return;
+            }
+            bool canTrigger = true;
+            string reason = null;
+            CheckGoodwillCondition(faction, minGoodwill, 0, ref canTrigger, ref reason);
+            CheckCooldownCondition(cooldownComp, cooldownKey, cooldownDays, ref canTrigger, ref reason);
+            option.disabled = !canTrigger;
+            option.disabledReason = reason;
         }
 
         private static int CalculateDelayTicks(float delayDaysMin, float delayDaysMax)
